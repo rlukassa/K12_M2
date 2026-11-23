@@ -1,24 +1,116 @@
 import json
+from pathlib import Path
 import re
 import sys
+
+import fitz
 
 import config
 
 POLA_ID_CHUNK = re.compile(r"^S\d+_c\d+$")
+POLA_ATURAN = re.compile(r"\b[Rr](\d+)\b")
+
+
+# ekstrak id aturan yang disebut dalam teks
+def _ekstrak_aturan(teks):
+    temu = POLA_ATURAN.findall(teks)
+    return sorted(list({f"R{int(x)}" for x in temu if 1 <= int(x) <= 35}))
+
+
+# potong teks panjang dengan window dan overlap
+def _potong_sliding_window(teks, ukuran_kata=250, overlap_kata=50):
+    kata = teks.split()
+    if len(kata) <= ukuran_kata:
+        return [teks]
+    chunks = []
+    langkah = max(1, ukuran_kata - overlap_kata)
+    for i in range(0, len(kata), langkah):
+        potongan = " ".join(kata[i : i + ukuran_kata])
+        chunks.append(potongan)
+        if i + ukuran_kata >= len(kata):
+            break
+    return chunks
+
+
+# ekstrak teks dari file markdown berdasarkan heading
+def _baca_markdown(path):
+    konten = path.read_text(encoding="utf-8")
+    baris = konten.splitlines()
+    bagian = []
+    judul_sekarang = path.stem
+    teks_sekarang = []
+    for b in baris:
+        if b.startswith("#"):
+            if teks_sekarang:
+                teks_gabung = "\n".join(teks_sekarang).strip()
+                if teks_gabung:
+                    bagian.append((judul_sekarang, teks_gabung))
+            judul_sekarang = b.lstrip("#").strip()
+            teks_sekarang = []
+        else:
+            teks_sekarang.append(b)
+    if teks_sekarang:
+        teks_gabung = "\n".join(teks_sekarang).strip()
+        if teks_gabung:
+            bagian.append((judul_sekarang, teks_gabung))
+    return bagian
+
+
+# ekstrak teks per halaman dari file pdf
+def _baca_pdf(path):
+    doc = fitz.open(path)
+    halaman_list = []
+    for idx, page in enumerate(doc):
+        teks = page.get_text().strip()
+        if len(teks) >= 60:
+            halaman_list.append((f"{path.stem} hal {idx + 1}", teks))
+    return halaman_list
 
 
 def bangun_chunk(path_sumber):
-    """
-    Baca seluruh dokumen di folder data/sumber, lalu pecah menjadi chunk.
+    path_sumber = Path(path_sumber)
+    berkas_list = sorted([f for f in path_sumber.iterdir() if f.is_file() and not f.name.startswith(".")])
+    semua_chunk = []
+    penghitung_sumber = {}
 
-    Keluaran berupa list of dict dengan kolom berikut.
-        id      ID chunk berformat kode sumber dan nomor chunk, misalnya "S1_c03"
-        sumber  kode sumber, misalnya "S1", diambil dari awal nama berkas
-        teks    isi chunk
+    # proses setiap file sumber secara berurutan
+    for berkas in berkas_list:
+        cocok_sumber = re.match(r"^(S\d+)", berkas.stem)
+        if not cocok_sumber:
+            continue
+        sumber = cocok_sumber.group(1)
+        if sumber not in penghitung_sumber:
+            penghitung_sumber[sumber] = 0
 
-    Strategi pembacaan berkas dan pemecahan chunk ditentukan oleh kelompok.
-    """
-    raise NotImplementedError("bangun_chunk belum diimplementasikan")
+        # baca file sesuai tipe format
+        if berkas.suffix.lower() == ".md":
+            item_teks = _baca_markdown(berkas)
+        elif berkas.suffix.lower() == ".pdf":
+            item_teks = _baca_pdf(berkas)
+        else:
+            item_teks = [(berkas.stem, berkas.read_text(encoding="utf-8", errors="ignore"))]
+
+        # pecah konten menjadi unit chunk
+        for judul, teks_isi in item_teks:
+            daftar_potongan = _potong_sliding_window(teks_isi, ukuran_kata=220, overlap_kata=40)
+            for pot in daftar_potongan:
+                pot = pot.strip()
+                if not pot:
+                    continue
+                penghitung_sumber[sumber] += 1
+                id_chunk = f"{sumber}_c{penghitung_sumber[sumber]:02d}"
+                aturan_disebut = _ekstrak_aturan(pot)
+                semua_chunk.append(
+                    {
+                        "id": id_chunk,
+                        "sumber": sumber,
+                        "teks": pot,
+                        "judul": judul,
+                        "aturan": aturan_disebut,
+                    }
+                )
+
+    return semua_chunk
 
 
 def simpan_chunk(chunks, path=config.PATH_CHUNKS):
