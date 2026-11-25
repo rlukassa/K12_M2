@@ -1,8 +1,10 @@
 import json
+import re
 
 import config
 
 PATH_ATURAN = config.ROOT / "data" / "aturan.json"
+POLA_SEBUT_ATURAN = re.compile(r"\b[Rr](\d+)\b")
 
 PESAN_SISTEM = """Kamu adalah asisten tanya jawab yang hanya boleh menjawab berdasarkan KONTEKS dari korpus.
 Jangan memakai pengetahuan umum di luar KONTEKS, walaupun kamu merasa tahu jawabannya.
@@ -33,6 +35,25 @@ def muat_aturan(path=PATH_ATURAN):
     with open(path, encoding="utf-8") as f:
         daftar = json.load(f)
     return {aturan["id"]: aturan for aturan in daftar if "id" in aturan}
+
+
+def nomor_aturan(id_aturan):
+    angka = re.sub(r"\D", "", id_aturan)
+    return int(angka) if angka else 0
+
+
+def pilih_aturan_kandidat(pertanyaan, chunk_terambil, semua_aturan):
+    id_kandidat = set()
+    for chunk in chunk_terambil:
+        for id_aturan in chunk.get("aturan") or []:
+            id_kandidat.add(id_aturan)
+    for nomor in POLA_SEBUT_ATURAN.findall(pertanyaan):
+        id_kandidat.add(f"R{int(nomor)}")
+
+    kandidat = [semua_aturan[i] for i in id_kandidat if i in semua_aturan]
+    if not kandidat:
+        kandidat = list(semua_aturan.values())
+    return sorted(kandidat, key=lambda aturan: nomor_aturan(aturan["id"]))
 
 
 def format_konteks(chunk_terambil):
