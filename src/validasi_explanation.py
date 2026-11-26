@@ -2,6 +2,21 @@ import re
 
 # Konfigurasi
 POLA_ID_ATURAN = re.compile(r"^R\d+$")
+AMBANG_KUTIPAN = 0.5  # minimal separuh kata cocok
+
+
+# Cek Kutipan
+def ambil_kata(teks):
+    return set(re.findall(r"[a-z0-9]+", str(teks).lower()))
+
+
+def kutipan_didukung(kutipan, teks_chunk):
+    kata_kutipan = ambil_kata(kutipan)
+    if not kata_kutipan:
+        return False
+    kata_chunk = ambil_kata(teks_chunk)
+    rasio = len(kata_kutipan & kata_chunk) / len(kata_kutipan)
+    return rasio >= AMBANG_KUTIPAN
 
 
 # Cleaning Sitasi dan Aturan
@@ -40,7 +55,12 @@ def validasi_langkah(langkah, peta_chunk, id_aturan_valid):
     if not klaim:
         return None
 
-    sitasi = bersihkan_sitasi(langkah.get("sitasi"), peta_chunk)
+    # Sitasi yang Didukung Kutipan
+    bukti = langkah.get("kutipan") or klaim
+    sitasi = []
+    for id_chunk in bersihkan_sitasi(langkah.get("sitasi"), peta_chunk):
+        if kutipan_didukung(bukti, peta_chunk[id_chunk]["teks"]):
+            sitasi.append(id_chunk)
     if not sitasi:
         return None
 

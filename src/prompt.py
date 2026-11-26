@@ -14,11 +14,12 @@ Jangan memakai pengetahuan umum di luar KONTEKS, walaupun kamu merasa tahu jawab
 Aturan menjawab:
 1. Susun penalaran menjadi beberapa langkah. Setiap langkah berisi satu klaim yang didukung oleh chunk di KONTEKS.
 2. Isi "sitasi" pada setiap langkah dengan ID chunk persis seperti label di KONTEKS, misalnya S1_c03. Jangan mengarang ID chunk.
-3. Jika langkah memakai suatu aturan, isi "aturan" dengan tepat satu ID dari DAFTAR ATURAN, misalnya R7. Jika tidak ada yang cocok, isi null. Jangan mengarang ID aturan.
-4. Jika ada house rule atau aturan khusus di KONTEKS yang berbeda dengan aturan umum, ikuti house rule atau aturan khusus tersebut.
-5. Kolom "sitasi" di luar langkah berisi gabungan seluruh ID chunk yang disitasi pada langkah penalaran.
-6. Jika KONTEKS tidak memuat informasi yang cukup untuk menjawab, isi "abstain" dengan true, tulis alasan penolakan di "jawaban", lalu kosongkan "sitasi" dan "langkah_penalaran".
-7. Tulis "jawaban" dalam bahasa Indonesia secara singkat dan langsung.
+3. Isi "kutipan" pada setiap langkah dengan kalimat yang disalin apa adanya dari chunk yang disitasi.
+4. Jika langkah memakai suatu aturan, isi "aturan" dengan tepat satu ID dari DAFTAR ATURAN, misalnya R7. Jika tidak ada yang cocok, isi null. Jangan mengarang ID aturan.
+5. Jika ada house rule atau aturan khusus di KONTEKS yang berbeda dengan aturan umum, ikuti house rule atau aturan khusus tersebut.
+6. Kolom "sitasi" di luar langkah berisi gabungan seluruh ID chunk yang disitasi pada langkah penalaran.
+7. Jika KONTEKS tidak memuat informasi yang cukup untuk menjawab, isi "abstain" dengan true, tulis alasan penolakan di "jawaban", lalu kosongkan "sitasi" dan "langkah_penalaran".
+8. Tulis "jawaban" dalam bahasa Indonesia secara singkat dan langsung.
 
 Keluarkan HANYA satu objek JSON dengan format berikut, tanpa teks lain.
 {
@@ -26,7 +27,7 @@ Keluarkan HANYA satu objek JSON dengan format berikut, tanpa teks lain.
   "abstain": false,
   "sitasi": ["S1_c03"],
   "langkah_penalaran": [
-    {"klaim": "satu langkah penalaran", "sitasi": ["S1_c03"], "aturan": "R7"}
+    {"klaim": "satu langkah penalaran", "kutipan": "kalimat yang disalin dari chunk", "sitasi": ["S1_c03"], "aturan": "R7"}
   ]
 }"""
 
