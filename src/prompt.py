@@ -85,3 +85,13 @@ def buat_pesan_pengguna(pertanyaan, chunk_terambil, daftar_aturan):
         f"ID chunk yang boleh disitasi: {id_chunk}\n\n"
         f"PERTANYAAN: {pertanyaan}"
     )
+
+
+# Pesan Untuk Retry
+def buat_pesan_ulang(pesan_pengguna, alasan):
+    return (
+        f"{pesan_pengguna}\n\n"
+        f"Jawaban sebelumnya ditolak karena {alasan}. "
+        "Ulangi jawabanmu dan keluarkan HANYA objek JSON sesuai format. "
+        "Setiap langkah penalaran wajib memiliki kutipan dari chunk dan sitasi dari ID chunk yang boleh disitasi."
+    )

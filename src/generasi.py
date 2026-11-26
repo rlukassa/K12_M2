@@ -6,6 +6,7 @@ import validasi_explanation
 
 # Konfigurasi
 AMBANG_SKOR = 0.35
+JUMLAH_PERCOBAAN = 2
 
 ALASAN_BUKTI_KURANG = "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini."
 ALASAN_TIDAK_TERDUKUNG = "Sistem tidak dapat menyusun jawaban yang didukung sitasi dari korpus."
@@ -73,16 +74,24 @@ def buat_jawaban(pertanyaan, chunk_terambil):
     # Prompt
     semua_aturan = prompt.muat_aturan()
     daftar_aturan = prompt.pilih_aturan_kandidat(pertanyaan, chunk_terambil, semua_aturan)
-    pesan = prompt.buat_pesan_pengguna(pertanyaan, chunk_terambil, daftar_aturan)
+    pesan_awal = prompt.buat_pesan_pengguna(pertanyaan, chunk_terambil, daftar_aturan)
+    id_aturan_valid = set(semua_aturan)
 
-    # Request dan Validasi
-    hasil = minta_jawaban(pesan)
-    if hasil is None:
-        return hasil_abstain(ALASAN_TIDAK_TERDUKUNG)
-    if hasil["abstain"]:
-        return hasil_abstain(hasil["jawaban"] or ALASAN_BUKTI_KURANG)
+    # Retry dan Validasi
+    pesan = pesan_awal
+    for _ in range(JUMLAH_PERCOBAAN):
+        hasil = minta_jawaban(pesan)
+        if hasil is None:
+            pesan = prompt.buat_pesan_ulang(pesan_awal, "keluarannya bukan JSON yang valid")
+            continue
+        if hasil["abstain"]:
+            return hasil_abstain(hasil["jawaban"] or ALASAN_BUKTI_KURANG)
 
-    hasil = validasi_explanation.validasi_jawaban(hasil, chunk_terambil, set(semua_aturan))
-    if not hasil["jawaban"] or not hasil["sitasi"]:
-        return hasil_abstain(ALASAN_TIDAK_TERDUKUNG)
-    return hasil
+        hasil = validasi_explanation.validasi_jawaban(hasil, chunk_terambil, id_aturan_valid)
+        if hasil["jawaban"] and hasil["sitasi"]:
+            return hasil
+        pesan = prompt.buat_pesan_ulang(
+            pesan_awal, "tidak ada langkah penalaran yang didukung kutipan dan sitasi dari KONTEKS"
+        )
+
+    return hasil_abstain(ALASAN_TIDAK_TERDUKUNG)
