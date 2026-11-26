@@ -3,9 +3,11 @@ import re
 
 import config
 
+# Konfigurasi
 PATH_ATURAN = config.ROOT / "data" / "aturan.json"
 POLA_SEBUT_ATURAN = re.compile(r"\b[Rr](\d+)\b")
 
+# Desain Prompt
 PESAN_SISTEM = """Kamu adalah asisten tanya jawab yang hanya boleh menjawab berdasarkan KONTEKS dari korpus.
 Jangan memakai pengetahuan umum di luar KONTEKS, walaupun kamu merasa tahu jawabannya.
 
@@ -29,6 +31,7 @@ Keluarkan HANYA satu objek JSON dengan format berikut, tanpa teks lain.
 }"""
 
 
+# Load Aturan
 def muat_aturan(path=PATH_ATURAN):
     if not path.exists():
         return {}
@@ -42,6 +45,7 @@ def nomor_aturan(id_aturan):
     return int(angka) if angka else 0
 
 
+# Kandidat Aturan
 def pilih_aturan_kandidat(pertanyaan, chunk_terambil, semua_aturan):
     id_kandidat = set()
     for chunk in chunk_terambil:
@@ -56,6 +60,7 @@ def pilih_aturan_kandidat(pertanyaan, chunk_terambil, semua_aturan):
     return sorted(kandidat, key=lambda aturan: nomor_aturan(aturan["id"]))
 
 
+# Penyusunan Pesan
 def format_konteks(chunk_terambil):
     bagian = []
     for chunk in chunk_terambil:
