@@ -4,6 +4,25 @@ import llm
 import prompt
 import validasi_explanation
 
+# Konfigurasi
+AMBANG_SKOR = 0.35
+
+ALASAN_BUKTI_KURANG = "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini."
+ALASAN_TIDAK_TERDUKUNG = "Sistem tidak dapat menyusun jawaban yang didukung sitasi dari korpus."
+
+
+# Output Abstain
+def hasil_abstain(alasan):
+    return {"jawaban": alasan, "abstain": True, "sitasi": [], "langkah_penalaran": []}
+
+
+# Cek Skor Retrieval
+def skor_cukup(chunk_terambil):
+    daftar_skor = [chunk["skor"] for chunk in chunk_terambil if isinstance(chunk.get("skor"), (int, float))]
+    if not daftar_skor:
+        return True  # skor tidak tersedia
+    return max(daftar_skor) >= AMBANG_SKOR
+
 
 # Format Output Model
 def parse_json(teks):
@@ -48,6 +67,9 @@ def minta_jawaban(pesan_pengguna):
 
 # Generate Jawaban
 def buat_jawaban(pertanyaan, chunk_terambil):
+    if not chunk_terambil or not skor_cukup(chunk_terambil):
+        return hasil_abstain(ALASAN_BUKTI_KURANG)
+
     # Prompt
     semua_aturan = prompt.muat_aturan()
     daftar_aturan = prompt.pilih_aturan_kandidat(pertanyaan, chunk_terambil, semua_aturan)
@@ -56,10 +78,11 @@ def buat_jawaban(pertanyaan, chunk_terambil):
     # Request dan Validasi
     hasil = minta_jawaban(pesan)
     if hasil is None:
-        return {
-            "jawaban": "Keluaran model bukan JSON yang valid.",
-            "abstain": True,
-            "sitasi": [],
-            "langkah_penalaran": [],
-        }
-    return validasi_explanation.validasi_jawaban(hasil, chunk_terambil, set(semua_aturan))
+        return hasil_abstain(ALASAN_TIDAK_TERDUKUNG)
+    if hasil["abstain"]:
+        return hasil_abstain(hasil["jawaban"] or ALASAN_BUKTI_KURANG)
+
+    hasil = validasi_explanation.validasi_jawaban(hasil, chunk_terambil, set(semua_aturan))
+    if not hasil["jawaban"] or not hasil["sitasi"]:
+        return hasil_abstain(ALASAN_TIDAK_TERDUKUNG)
+    return hasil
