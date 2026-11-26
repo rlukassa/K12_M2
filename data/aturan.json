@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R1",
+    "teks": "Ada 5 racing camels (biru, kuning, hijau, merah, ungu) dan 2 crazy camels (hitam dan putih).",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R2",
+    "teks": "Setiap racing camel punya 4 betting tickets dengan nilai 5, 3, 2, 2 EP. Tiket 5 EP di paling atas, lalu 3 EP, dan dua tiket 2 EP di dasar.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R3",
+    "teks": "Pyramid berisi 6 dadu: 5 racing dice (satu per warna racing camel) dan 1 grey die (untuk crazy camel).",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R4",
+    "teks": "Racing die yang keluar menggerakkan racing camel berwarna sama maju searah jarum jam sebanyak angka pada racing die (1, 2, atau 3).",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R5",
+    "teks": "Unta di petak yang sama membentuk camel stack. (camel unit adalah satu unta tunggal atau satu camel stack).",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R6",
+    "teks": "Unta yang bergerak membawa semua unta yang berada di atasnya, sedangkan unta di bawahnya tetap di petaknya.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R7",
+    "teks": "Jika sebuah camel unit berhenti di petak yang sudah berisi camel unit lain (dan bukan pada kondisi booing: R18), unit itu naik ke atas unit tersebut.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R8",
+    "teks": "Grey die menggerakkan crazy camel yang warnanya sama dengan warna angka pada die. (kecuali pada R10 dan R11)",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R9",
+    "teks": "Crazy camel bergerak berlawanan arah jarum jam sebanyak angka pada grey die.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R10",
+    "teks": "Pengecualian pada R8: jika hanya satu crazy camel yang membawa racing camel di atasnya, crazy camel itulah yang digerakkan, apa pun warna angka pada grey die.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R11",
+    "teks": "Pengecualian pada R8: jika satu crazy camel berada tepat di atas crazy camel lainnya tanpa racing camel di antaranya, yang di atas yang digerakkan, apa pun warna angka pada grey die.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R12",
+    "teks": "Di antara racing camel yang berada di petak berbeda, racing camel di petak yang lebih jauh di lintasan berperingkat lebih depan (kecuali R15).",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R13",
+    "teks": "Di antara racing camel yang berada di petak yang sama, racing camel yang posisinya lebih atas di camel stack berperingkat lebih depan (kecuali R15).",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R14",
+    "teks": "Crazy camels tidak diperhitungkan dalam peringkat dan tidak dapat dijadikan objek taruhan.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R15",
+    "teks": "Racing camel yang dibawa crazy camel melewati finish line berlawanan arah jarum jam dihitung sebagai racing camel paling belakang.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R16",
+    "teks": "Saat sebuah camel unit berhenti di petak berisi spectator tile, pemilik spectator tile langsung menerima 1 EP dari bank.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R17",
+    "teks": "Pada sisi cheering, camel unit maju 1 petak sesuai arah geraknya. Jika mendarat di petak berisi unta, unit itu naik ke atasnya.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R18",
+    "teks": "Pada sisi booing, camel unit mundur 1 petak sesuai arah geraknya. Jika mendarat di petak berisi unta, unit itu ditaruh di bawah unit tersebut.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R19",
+    "teks": "Aksi ambil betting ticket: pemain mengambil tiket paling atas dari tumpukan warna manapun, dan tidak ada batas jumlah tiket yang boleh dikumpulkan dalam satu leg.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R20",
+    "teks": "Aksi taruhan overall: pemain menaruh 1 finish card tertutup dari tangannya ke tempat taruhan overall winner atau overall loser.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R21",
+    "teks": "Pemilik betting tickets racing camel berperingkat 1 menerima EP sebesar angka pada tiketnya (5, 3, atau 2).",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R22",
+    "teks": "Pemilik betting tickets racing camel berperingkat 2 menerima 1 EP per tiket.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R23",
+    "teks": "Pemilik betting tickets racing camel berperingkat 3 sampai 5 kehilangan 1 EP per tiket.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R24",
+    "teks": "Setiap pyramid ticket memberi pemiliknya 1 EP.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R25",
+    "teks": "Total EP leg seorang pemain adalah jumlah semua nilai tiketnya, lalu ditambahkan atau dikurangkan dari uangnya.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R26",
+    "teks": "Permainan berakhir segera saat ada camel unit mana pun (termasuk crazy camel) melewati finish line.",
+    "jenis": "owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R27",
+    "teks": "Untuk scoring overall winner dan overall loser, urutan finish cards ditentukan oleh waktu penempatan. Finish cards yang ditaruh pertama dianggap kartu pertama, dan seterusnya.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R28",
+    "teks": "Pada finish cards overall winner yang menunjukkan racing camel pemenang sebenarnya, pemilik finish cards pertama menerima 8 EP, kedua 5 EP, ketiga 3 EP, keempat 2 EP, dan seterusnya 1 EP.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R29",
+    "teks": "Setiap finish cards overall winner yang menunjukkan racing camel selain pemenang membuat pemiliknya membayar 1 EP.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R30",
+    "teks": "Overall loser dinilai dengan skema yang sama (R28, R29) terhadap racing camel yang paling belakang.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R31",
+    "teks": "Pemain dengan uang terbanyak menang, dan jika seri, semua pemain dengan uang terbanyak dianggap menang.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R32",
+    "teks": "Uang pemain tidak boleh turun di bawah 0 EP. Jika tidak mampu membayar taruhan yang kalah, ia dibebaskan dari pembayaran.",
+    "jenis": "non-owl",
+    "sumber": "S1"
+  },
+  {
+    "id": "R33",
+    "teks": "Pemilik spectator tile menerima 1 EP tambahan dari bank (di luar R16) jika camel unit yang mengakhiri gerakannya di petak tile itu terdiri dari minimal 3 unta, dihitung sebelum efek cheering atau booing.",
+    "jenis": "twist",
+    "sumber": "S2"
+  },
+  {
+    "id": "R34",
+    "teks": "Saat leg scoring, pemain yang memegang minimal 2 betting tickets untuk racing camel berperingkat 1 menerima bonus 2 EP sekali per leg.",
+    "jenis": "twist",
+    "sumber": "S2"
+  },
+  {
+    "id": "R35",
+    "teks": "Setiap pemain menaruh maksimal 1 finish card per leg ke betting space overall winner atau overall loser (total gabungan keduanya).",
+    "jenis": "twist",
+    "sumber": "S2"
+  }
+]
