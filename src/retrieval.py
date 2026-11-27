@@ -4,6 +4,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 import config
 import embedding_cache
+import llm
 
 POLA_ATURAN = re.compile(r"\b[Rr](\d+)\b")
 
@@ -48,7 +49,7 @@ def ambil_chunk(pertanyaan, chunks, k=config.JUMLAH_CHUNK):
 
     # muat vektor chunk dari cache
     vektor_peta, tipe = embedding_cache.muat_atau_bangun_cache(chunks)
-    vektor_kueri = embedding_cache.embed_kueri(pertanyaan, tipe=tipe, chunks=chunks)
+    vektor_kueri = embedding_cache.embed_kueri(pertanyaan)
 
     # bentuk matriks vektor chunk yang diizinkan
     list_vektor = []
@@ -62,8 +63,17 @@ def ambil_chunk(pertanyaan, chunks, k=config.JUMLAH_CHUNK):
     if not chunk_valid:
         return chunks[:k]
 
-    # hitung kemiripan kosinus
+    # pastikan vektor pertanyaan dan vektor chunk memakai model yang sama
     matriks_chunk = np.array(list_vektor)
+    if matriks_chunk.shape[1] != vektor_kueri.shape[0]:
+        raise llm.OllamaError(
+            f"Ukuran vektor pertanyaan ({vektor_kueri.shape[0]}) tidak sama dengan "
+            f"ukuran vektor chunk ({matriks_chunk.shape[1]}). "
+            f"Cache embedding di {embedding_cache.DIR_EMBEDDING} kemungkinan lama. "
+            "Hapus folder itu lalu jalankan ulang."
+        )
+
+    # hitung kemiripan kosinus
     vektor_kueri_2d = vektor_kueri.reshape(1, -1)
     sim_scores = cosine_similarity(vektor_kueri_2d, matriks_chunk)[0]
 
