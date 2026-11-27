@@ -3,7 +3,10 @@ from pathlib import Path
 import re
 import sys
 
-import fitz
+try:
+    import pymupdf
+except ImportError:  # pymupdf sebelum 1.24.3 hanya menyediakan nama "fitz"
+    import fitz as pymupdf
 
 import config
 
@@ -58,12 +61,12 @@ def _baca_markdown(path):
 
 # ekstrak teks per halaman dari file pdf
 def _baca_pdf(path):
-    doc = fitz.open(path)
     halaman_list = []
-    for idx, page in enumerate(doc):
-        teks = page.get_text().strip()
-        if len(teks) >= 60:
-            halaman_list.append((f"{path.stem} hal {idx + 1}", teks))
+    with pymupdf.open(path) as doc:
+        for idx, page in enumerate(doc):
+            teks = page.get_text().strip()
+            if len(teks) >= 60:
+                halaman_list.append((f"{path.stem} hal {idx + 1}", teks))
     return halaman_list
 
 
