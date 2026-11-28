@@ -7,6 +7,7 @@ import validasi_explanation
 # Konfigurasi
 AMBANG_SKOR = 0.70
 JUMLAH_PERCOBAAN = 2
+MIN_KATA_ALASAN = 3
 
 ALASAN_BUKTI_KURANG = "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini."
 ALASAN_TIDAK_TERDUKUNG = "Sistem tidak dapat menyusun jawaban yang didukung sitasi dari korpus."
@@ -15,6 +16,12 @@ ALASAN_TIDAK_TERDUKUNG = "Sistem tidak dapat menyusun jawaban yang didukung sita
 # Output Abstain
 def hasil_abstain(alasan):
     return {"jawaban": alasan, "abstain": True, "sitasi": [], "langkah_penalaran": []}
+
+
+def ambil_alasan(jawaban):
+    if len(jawaban.split()) < MIN_KATA_ALASAN:
+        return ALASAN_BUKTI_KURANG
+    return jawaban
 
 
 # Cek Skor Retrieval
@@ -85,7 +92,7 @@ def buat_jawaban(pertanyaan, chunk_terambil):
             pesan = prompt.buat_pesan_ulang(pesan_awal, "keluarannya bukan JSON yang valid")
             continue
         if hasil["abstain"]:
-            return hasil_abstain(hasil["jawaban"] or ALASAN_BUKTI_KURANG)
+            return hasil_abstain(ambil_alasan(hasil["jawaban"]))
 
         hasil = validasi_explanation.validasi_jawaban(hasil, chunk_terambil, id_aturan_valid)
         if hasil["jawaban"] and hasil["sitasi"]:
