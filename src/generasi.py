@@ -98,7 +98,7 @@ def buat_jawaban(pertanyaan, chunk_terambil):
         if hasil is None:
             pesan = prompt.buat_pesan_ulang(pesan_awal, "keluarannya bukan JSON yang valid")
             continue
-        if hasil["abstain"]:
+        if hasil["abstain"] or jawaban_menolak(hasil["jawaban"]):
             return hasil_abstain(ambil_alasan(hasil["jawaban"]))
 
         hasil = validasi_explanation.validasi_jawaban(hasil, chunk_terambil, id_aturan_valid)
