@@ -5,7 +5,7 @@ import prompt
 import validasi_explanation
 
 # Konfigurasi
-AMBANG_SKOR = 0.35
+AMBANG_SKOR = 0.70
 JUMLAH_PERCOBAAN = 2
 
 ALASAN_BUKTI_KURANG = "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini."
