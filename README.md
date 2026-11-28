@@ -129,8 +129,8 @@ Isi bagian ini setelah melakukan clone.
 
 | | |
 | --- | --- |
-| Nomor kelompok | |
-| Anggota | |
-| Model Qwen | |
-| Model embedding | |
+| Nomor kelompok | 12 |
+| Anggota | Aliya Husna Fayyaza (13523062)<br>Muhamad Nazih Najmudin (13523144)<br>Lukas Raja Agripa (13523158) |
+| Model Qwen | `qwen3:4b` melalui Ollama, temperature 0 |
+| Model embedding | `nomic-embed-text` melalui Ollama |
 | Tautan video | |
