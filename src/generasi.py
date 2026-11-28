@@ -11,6 +11,7 @@ MIN_KATA_ALASAN = 3
 
 ALASAN_BUKTI_KURANG = "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini."
 ALASAN_TIDAK_TERDUKUNG = "Sistem tidak dapat menyusun jawaban yang didukung sitasi dari korpus."
+PENANDA_PENOLAKAN = ("konteks tidak", "tidak ada informasi", "tidak memuat informasi", "informasi tidak tersedia")
 
 
 # Output Abstain
@@ -22,6 +23,12 @@ def ambil_alasan(jawaban):
     if len(jawaban.split()) < MIN_KATA_ALASAN:
         return ALASAN_BUKTI_KURANG
     return jawaban
+
+
+# Cek Penolakan Model
+def jawaban_menolak(jawaban):
+    teks = jawaban.lower()
+    return any(penanda in teks for penanda in PENANDA_PENOLAKAN)
 
 
 # Cek Skor Retrieval
