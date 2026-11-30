@@ -1,0 +1,262 @@
+[
+  {
+    "id": "Q03",
+    "pertanyaan": "Crazy camel hitam berada tepat di atas crazy camel putih, tanpa racing camel di antara atau di atas keduanya. Grey die keluar dengan angka putih 1. Crazy camel mana yang bergerak?",
+    "jawaban_benar": "Crazy camel hitam (yang di atas) bergerak 1 petak berlawanan arah jarum jam, meskipun grey die menunjukkan angka putih.",
+    "jawaban_awal": "Crazy camel hitam yang berada di atas crazy camel putih yang berada di bawahnya adalah yang bergerak karena sesuai dengan pengecualian R11.",
+    "dikecualikan": [
+      "S1_c03"
+    ],
+    "jawaban_baru": "Keduanya, crazy camel hitam dan crazy camel putih, bergerak berlawanan arah jarum jam sebanyak 1 petak karena grey die keluar dengan angka 1.",
+    "abstain_baru": false,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q04",
+    "pertanyaan": "Crazy camel hitam membawa unta hijau di atasnya dan melewati garis finish berlawanan arah jarum jam, sementara keempat racing camel lain masih di lintasan. Apakah crazy camel hitam atau unta hijau menjadi pemenang balapan?",
+    "jawaban_benar": "Tidak. Crazy camel hitam tidak diperhitungkan dalam peringkat, dan unta hijau dihitung sebagai racing camel paling belakang sehingga menjadi overall loser. Permainan langsung berakhir.",
+    "jawaban_awal": "Crazy camel hitam dan unta hijau tidak menjadi pemenang balapan karena tidak dihitung dalam penentuan peringkat. Pemenang balapan ditentukan oleh racing camel yang berada di petak terakhir dan berperingkat paling depan, sesuai aturan R31.",
+    "dikecualikan": [
+      "S1_c04",
+      "S1_c07",
+      "S1_c01"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyediakan informasi tentang kriteria kemenangan balapan, seperti peringkat atau kondisi yang menentukan pemenang, sehingga tidak mungkin menentukan apakah crazy camel hitam atau unta hijau menjadi pemenang.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q05",
+    "pertanyaan": "Ade punya 1 EP dan saat leg scoring memegang 2 betting ticket untuk racing camel peringkat 4. Berapa uang Ade setelahnya?",
+    "jawaban_benar": "0 EP. Hasil hitung -1 tidak dapat terjadi karena uang tidak boleh di bawah 0.",
+    "jawaban_awal": "Ade memiliki 0 EP setelahnya karena jumlah EP tidak boleh kurang dari 0 EP, dan ia dibebaskan dari pembayaran yang melebihi uangnya.",
+    "dikecualikan": [
+      "S1_c06",
+      "S1_c07"
+    ],
+    "jawaban_baru": "Tidak dapat ditentukan dari informasi yang diberikan, karena aturan bonus hanya berlaku untuk racing camel peringkat 1, bukan peringkat 4.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q06",
+    "pertanyaan": "Dina memiliki spectator tile sisi cheering di sebuah petak. Satu camel unit berisi unta merah, kuning, dan hijau berhenti di petak itu. Berapa EP yang Dina terima dari bank?",
+    "jawaban_benar": "2 EP, yaitu 1 EP dari spectator tile dan 1 EP bonus karena camel unit berisi 3 unta.",
+    "jawaban_awal": "Dina terima 2 EP dari bank karena pemilik tile menerima 1 EP standar dari R16 dan tambahan 1 EP dari R33 karena camel unit terdiri dari 3 unta.",
+    "dikecualikan": [
+      "S1_c05",
+      "S2_c01"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyebutkan apa pun tentang spectator tile sisi cheering atau hubungan antara itu dengan EP yang diterima dari bank. Maka tidak mungkin ditentukan berapa EP yang Dina terima dari bank berdasarkan informasi yang tersedia.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q07",
+    "pertanyaan": "Di akhir leg, unta hijau berada di peringkat 1. Eko hanya memegang dua betting ticket, yaitu tiket hijau 5 EP dan tiket hijau 3 EP. Berapa total EP yang Eko terima pada leg scoring ini?",
+    "jawaban_benar": "10 EP, yaitu 5 EP dan 3 EP dari tiket, ditambah bonus 2 EP karena memegang 2 tiket racing camel peringkat 1.",
+    "jawaban_awal": "Eko menerima total 10 EP pada leg scoring ini: 5 EP dari tiket 5 EP, 3 EP dari tiket 3 EP, dan 2 EP dari bonus Keyakinan karena memegang dua tiket untuk unta hijau yang berperingkat 1.",
+    "dikecualikan": [
+      "S1_c06",
+      "S2_c02"
+    ],
+    "jawaban_baru": "Eko terima total 8 EP pada leg scoring ini karena memiliki tiket 5 EP dan 3 EP untuk unta hijau.",
+    "abstain_baru": false,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q08",
+    "pertanyaan": "Fira sudah menaruh 1 finish card di tempat taruhan overall winner pada leg ini. Apakah Fira masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama?",
+    "jawaban_benar": "Tidak. Setiap pemain hanya boleh menaruh maksimal 1 finish card per leg untuk overall winner dan overall loser gabungan, dan Fira sudah memakai jatahnya.",
+    "jawaban_awal": "Tidak, Fira tidak masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama karena sudah menaruh 1 finish card di overall winner dan batas maksimal 1 finish card per leg telah tercapai.",
+    "dikecualikan": [
+      "S2_c03"
+    ],
+    "jawaban_baru": "Ya, Fira masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama karena aturan memperbolehkan pemain menaruh satu finish card ke slot overall winner atau overall loser dalam satu leg.",
+    "abstain_baru": false,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q09",
+    "pertanyaan": "Di akhir permainan, uang Ani 18 EP, Budi 18 EP, dan Cici 15 EP. Apakah Cici menang?",
+    "jawaban_benar": "Tidak. Ani dan Budi menang bersama karena seri di uang terbanyak.",
+    "jawaban_awal": "Tidak, Cici tidak menang karena jumlah EPnya (15 EP) lebih rendah dibandingkan Ani dan Budi yang masing-masing memiliki 18 EP, sehingga mereka adalah pemenang.",
+    "dikecualikan": [
+      "S1_c07"
+    ],
+    "jawaban_baru": "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q11",
+    "pertanyaan": "Unta merah yang sendirian berhenti di petak 7 yang berisi spectator tile sisi cheering milik Dina. Petak 8 berisi unta biru. Di mana unta merah berakhir?",
+    "jawaban_benar": "Di petak 8, di atas unta biru.",
+    "jawaban_awal": "Unta merah berakhir di petak 8, naik ke atas unta biru karena berhenti di petak yang telah ditempati oleh unta biru.",
+    "dikecualikan": [
+      "S2_c01",
+      "S1_c05",
+      "S1_c02"
+    ],
+    "jawaban_baru": "KONTEKS tidak memuat informasi tentang posisi akhir unta merah atau bagaimana unta merah berakhir di petak 7 atau 8, serta tidak menyebutkan aturan yang menentukan penempatan unta berdasarkan petak atau interaksi dengan unta lain atau spectator tile.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q13",
+    "pertanyaan": "Grey die menunjukkan angka hitam 3, tetapi satu-satunya crazy camel yang membawa racing camel adalah crazy camel putih, dengan unta merah di atasnya dan unta kuning di atas unta merah. Crazy camel mana yang berjalan, dan racing camel mana yang ikut terbawa?",
+    "jawaban_benar": "Crazy camel putih berjalan 3 petak berlawanan arah jarum jam, dan unta merah serta unta kuning ikut terbawa.",
+    "jawaban_awal": "Crazy camel putih yang berjalan, dan racing camel dengan unta merah dan unta kuning ikut terbawa.",
+    "dikecualikan": [
+      "S1_c03",
+      "S1_c02"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyediakan informasi tentang bagaimana grey die menunjukkan angka hitam 3 atau bagaimana crazy camel berjalan serta racing camel yang terbawa olehnya. Tidak ada informasi yang menyebutkan bahwa crazy camel putih membawa racing camel dengan urutan tertentu atau bahwa grey die memengaruhi pergerakan unta. Maka, tidak mungkin menentukan crazy camel mana yang berjalan dan racing camel mana yang ikut terbawa berdasarkan KONTEKS.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q14",
+    "pertanyaan": "Uang Ade tinggal 1 EP. Pada leg scoring, dua tiket taruhannya untuk unta yang finis keempat terkena penalti. Uang Ade sekarang menjadi berapa?",
+    "jawaban_benar": "0 EP, karena uang tidak boleh turun di bawah 0.",
+    "jawaban_awal": "Uang Ade sekarang menjadi 0 EP karena tidak mampu membayar penalti yang melebihi jumlah uangnya, sesuai aturan R32.",
+    "dikecualikan": [
+      "S1_c06",
+      "S1_c07"
+    ],
+    "jawaban_baru": "Tidak dapat ditentukan berapa EP Ade sekarang karena tidak ada informasi jumlah EP yang dikurangi akibat penalti untuk unta yang finis di peringkat keempat.",
+    "abstain_baru": false,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q15",
+    "pertanyaan": "Kalau di akhir game Ani dan Budi sama-sama memegang 18 EP sedangkan Cici memegang 15 EP, siapa pemenangnya?",
+    "jawaban_benar": "Ani dan Budi menang bersama. Cici tidak menang.",
+    "jawaban_awal": "Ani dan Budi adalah pemenangnya karena mereka memiliki jumlah EP terbanyak (18 EP) yang lebih tinggi dibandingkan Cici (15 EP).",
+    "dikecualikan": [
+      "S1_c07"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyediakan informasi tentang bagaimana EP dihitung atau bagaimana menentukan pemenang berdasarkan jumlah EP, sehingga tidak mungkin menentukan siapa pemenangnya dari jumlah EP yang dimiliki.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q17",
+    "pertanyaan": "Satu camel unit berisi 4 unta berhenti di petak yang berisi spectator tile sisi booing milik Rina, lalu didorong mundur 1 petak. Berapa EP yang Rina terima?",
+    "jawaban_benar": "2 EP. Jumlah unta dihitung sebelum efek booing, sehingga Rina mendapat 1 EP dari tile ditambah 1 EP bonus tumpukan besar.",
+    "jawaban_awal": "Rina terima 2 EP karena camel unit yang berisi 4 unta memenuhi syarat minimal 3 unta, sehingga memicu tambahan 1 EP dari aturan R33 di atas imbalan standar 1 EP dari R16.",
+    "dikecualikan": [
+      "S1_c05",
+      "S2_c01"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyebutkan apa pun tentang spectator tile, sisi booing milik Rina, atau nilai EP yang diterima saat unta berhenti di petak tersebut atau didorong mundur. Maka tidak mungkin menentukan berapa EP yang diterima Rina.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q18",
+    "pertanyaan": "Satu camel unit berisi 2 unta berhenti di petak yang berisi spectator tile milik Joko. Berapa EP yang Joko terima?",
+    "jawaban_benar": "1 EP. Bonus tumpukan besar hanya berlaku jika camel unit berisi minimal 3 unta.",
+    "jawaban_awal": "Joko menerima 1 EP karena satu camel unit dengan 2 unta tidak memenuhi syarat minimal 3 unta untuk mendapatkan bonus tambahan sesuai aturan R33.",
+    "dikecualikan": [
+      "S1_c05",
+      "S2_c01"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyebutkan apa pun tentang nilai EP yang diterima oleh Joko karena adanya spectator tile atau hubungan antara camel unit dan penerima EP. Maka tidak mungkin ditentukan berdasarkan informasi yang tersedia.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q19",
+    "pertanyaan": "Di akhir leg, unta biru berada di peringkat 1. Rani memegang tiga betting ticket biru bernilai 5 EP, 3 EP, dan 2 EP. Berapa total EP yang Rani terima pada leg scoring?",
+    "jawaban_benar": "12 EP, yaitu 5 + 3 + 2 EP dari tiket ditambah bonus 2 EP yang hanya diberikan sekali per leg.",
+    "jawaban_awal": "Rani terima total 12 EP pada leg scoring, yaitu 10 EP dari nilai tiket biru (5 + 3 + 2) dan 2 EP dari bonus Keyakinan karena memegang minimal 2 tiket untuk unta berperingkat 1.",
+    "dikecualikan": [
+      "S1_c06",
+      "S1_c01",
+      "S2_c02"
+    ],
+    "jawaban_baru": "Konteks tidak memuat informasi tentang peringkat unta biru, jumlah atau nilai betting ticket yang dimiliki Rani, atau bagaimana nilai betting ticket tersebut dihitung dalam leg scoring. Maka tidak mungkin menentukan total EP yang diterima Rani pada leg scoring berdasarkan informasi yang tersedia.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q20",
+    "pertanyaan": "Bolehkah seorang pemain menaruh dua finish card di tempat taruhan overall winner pada giliran yang berbeda dalam leg yang sama?",
+    "jawaban_benar": "Tidak. Setiap pemain hanya boleh menaruh maksimal 1 finish card per leg untuk overall winner dan overall loser gabungan.",
+    "jawaban_awal": "Tidak, seorang pemain tidak boleh menaruh dua finish card di tempat taruhan overall winner pada giliran yang berbeda dalam leg yang sama, karena aturan membatasi maksimal satu finish card per leg untuk kedua kategori overall winner dan overall loser.",
+    "dikecualikan": [
+      "S2_c03"
+    ],
+    "jawaban_baru": "Tidak, seorang pemain tidak boleh menaruh dua finish card di tempat taruhan overall winner pada giliran yang berbeda dalam leg yang sama karena aturan hanya memperbolehkan satu finish card tertutup ditaruh per aksi taruhan overall.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q21",
+    "pertanyaan": "Di akhir leg, unta ungu berada di peringkat 2. Sari memegang dua betting ticket ungu. Apakah Sari mendapat bonus, dan berapa total EP yang ia terima?",
+    "jawaban_benar": "Tidak ada bonus, karena bonus hanya untuk tiket racing camel peringkat 1. Sari menerima 2 EP, yaitu 1 EP per tiket.",
+    "jawaban_awal": "Sari tidak mendapat bonus karena unta ungu berada di peringkat 2, bukan peringkat 1. Total EP yang ia terima adalah 2 EP dari dua tiket ungu yang masing-masing memberikan 1 EP sesuai aturan peringkat 2.",
+    "dikecualikan": [
+      "S2_c02",
+      "S1_c01",
+      "S1_c06"
+    ],
+    "jawaban_baru": "Tidak dapat ditentukan dari informasi yang diberikan apakah Sari mendapat bonus atau berapa total EP yang ia terima, karena tidak ada informasi mengenai unta ungu, spectator tile, atau aturan bonus yang terkait dengan peringkat unta atau pemegang betting ticket.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q26",
+    "pertanyaan": "Unta kuning yang sendirian di petak 3 maju dengan racing die bernilai 2 dan berhenti di petak yang berisi spectator tile sisi cheering milik Sari. Petak berikutnya berisi unta hijau. Berapa EP yang Sari terima, dan di mana unta kuning berakhir?",
+    "jawaban_benar": "Sari menerima 1 EP. Unta kuning maju 1 petak lagi ke petak unta hijau dan naik ke atas unta hijau.",
+    "jawaban_awal": "Sari menerima 1 EP, dan unta kuning berakhir naik ke atas unta hijau di petak berikutnya.",
+    "dikecualikan": [
+      "S1_c02",
+      "S2_c01",
+      "S1_c05"
+    ],
+    "jawaban_baru": "Konteks tidak memuat informasi tentang jumlah EP yang diterima Sari atau posisi akhir unta kuning berdasarkan pergerakan di petak atau kondisi petak yang disebutkan.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q27",
+    "pertanyaan": "Di akhir leg, unta merah berada di peringkat 1 dan unta biru di peringkat 4. Budi memegang tiket merah 5 EP, tiket merah 3 EP, dan satu tiket biru. Berapa total perolehan Budi pada leg scoring ini?",
+    "jawaban_benar": "9 EP, yaitu 5 + 3 EP dari tiket merah, -1 EP dari tiket biru, ditambah bonus 2 EP karena memegang 2 tiket racing camel peringkat 1.",
+    "jawaban_awal": "Budi memperoleh 5 EP dari tiket merah 5 EP, 3 EP dari tiket merah 3 EP, kehilangan 1 EP dari tiket biru, dan menerima bonus 2 EP karena memegang minimal 2 tiket untuk unta merah yang berperingkat 1. Total perolehan Budi adalah 5 + 3 - 1 + 2 = 9 EP.",
+    "dikecualikan": [
+      "S1_c06",
+      "S2_c02"
+    ],
+    "jawaban_baru": "Budi mendapatkan total perolehan 13 EP dari tiket merah 5 EP (8 EP) dan tiket merah 3 EP (5 EP), karena unta merah adalah pemenang leg. Tiket biru tidak menghasilkan hadiah karena unta biru bukan pemenang, dan tidak ada informasi bahwa tiket biru digunakan dalam taruhan overall winner.",
+    "abstain_baru": false,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q29",
+    "pertanyaan": "Satu camel unit berisi 3 unta berhenti di petak yang berisi spectator tile sisi cheering milik Lina, dan petak berikutnya kosong. Berapa EP yang Lina terima, dan ke mana camel unit itu bergerak?",
+    "jawaban_benar": "Lina menerima 2 EP (1 EP dari tile dan 1 EP bonus tumpukan besar). Camel unit maju 1 petak ke petak berikutnya.",
+    "jawaban_awal": "Lina menerima 2 EP, dan camel unit bergerak maju 1 petak ke petak berikutnya.",
+    "dikecualikan": [
+      "S1_c05",
+      "S2_c01"
+    ],
+    "jawaban_baru": "Korpus tidak memuat bukti yang cukup untuk menjawab pertanyaan ini.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  },
+  {
+    "id": "Q30",
+    "pertanyaan": "Ani memiliki 1 EP. Ia kehilangan 1 EP dari betting ticket untuk unta peringkat 5, lalu finish card overall winner miliknya menebak unta yang salah. Berapa uang Ani di akhir permainan?",
+    "jawaban_benar": "0 EP. Total kerugian 2 EP melebihi uangnya, tetapi uang tidak boleh di bawah 0 sehingga sisa denda dibebaskan.",
+    "jawaban_awal": "Uang Ani di akhir permainan adalah 0 EP karena setelah kehilangan 1 EP dari tiket peringkat 5 dan 1 EP dari finish card yang salah, total penurunan mencapai 2 EP dari nilai awal 1 EP, dan karena tidak boleh kurang dari 0 EP, maka ia dibebaskan dari pembayaran yang melebihi uangnya, sehingga akhirnya memiliki 0 EP.",
+    "dikecualikan": [
+      "S1_c06",
+      "S1_c07"
+    ],
+    "jawaban_baru": "KONTEKS tidak menyediakan informasi tentang bagaimana kehilangan EP dari betting ticket untuk unta peringkat 5 atau kesalahan dalam finish card memengaruhi jumlah EP akhir pemain. Dengan demikian, tidak mungkin menentukan jumlah EP Ani di akhir permainan berdasarkan informasi yang tersedia.",
+    "abstain_baru": true,
+    "tetap_benar": false
+  }
+]
