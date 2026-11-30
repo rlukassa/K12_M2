@@ -27,8 +27,8 @@ def ambil_alasan(jawaban):
 
 # Cek Penolakan Model
 def jawaban_menolak(jawaban):
-    teks = jawaban.lower()
-    return any(penanda in teks for penanda in PENANDA_PENOLAKAN)
+    teks = jawaban.strip().lower()
+    return teks.startswith(PENANDA_PENOLAKAN)  # hanya penolakan jika jawaban dibuka dengan penanda
 
 
 # Cek Skor Retrieval
