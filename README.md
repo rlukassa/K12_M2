@@ -106,6 +106,14 @@ Opsi `--kecualikan` membuang chunk yang disebutkan sebelum `ambil_chunk` dipangg
 
 `evaluasi.py` menjalankan seluruh pertanyaan di `eval/pertanyaan.json` dengan dan tanpa retrieval, lalu menyimpan hasilnya ke `eval/hasil_evaluasi.json`. Kolom `benar_rag`, `benar_tanpa_retrieval`, dan `kategori_kesalahan` diisi secara manual oleh kelompok. Nilai yang sudah diisi tetap dipertahankan ketika `evaluasi.py` dijalankan ulang.
 
+### Antarmuka percakapan (bonus)
+
+```bash
+python src/antarmuka.py
+```
+
+Buka `http://localhost:8000` di browser. Halaman ini memakai sistem RAG yang sama dengan `ask.py` dan menampilkan jawaban, langkah penalaran, serta sumber. Klik sumber untuk membuka isi chunk. Gunakan `--port` untuk mengganti port, misalnya `python src/antarmuka.py --port 8080`. Tekan Ctrl+C untuk menghentikan server.
+
 ## Pengumpulan
 
 Setelah seluruh komponen selesai, buat final release dengan tag versi final sebelum batas waktu pengumpulan.

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanya Aturan Camel Up</title>
+<style>
+  :root {
+    --latar: #ffffff;
+    --teks: #0d0d0d;
+    --redup: #6b6b6b;
+    --garis: #e5e5e5;
+    --gelembung: #f4f4f4;
+    --pil: #f4f4f4;
+    --pil-hover: #e8e8e8;
+    --input: #ffffff;
+    --tombol: #0d0d0d;
+    --tombol-teks: #ffffff;
+    --abstain: #a15c07;
+    --bayang: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --latar: #212121;
+      --teks: #ececec;
+      --redup: #a3a3a3;
+      --garis: #3a3a3a;
+      --gelembung: #303030;
+      --pil: #2f2f2f;
+      --pil-hover: #3a3a3a;
+      --input: #303030;
+      --tombol: #ececec;
+      --tombol-teks: #0d0d0d;
+      --abstain: #f2b155;
+      --bayang: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--latar);
+    color: var(--teks);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; }
+
+  header {
+    position: sticky; top: 0; z-index: 2; background: var(--latar);
+    padding: 14px 20px; font-weight: 600; font-size: 17px;
+  }
+  header span { color: var(--redup); font-weight: 400; font-size: 14px; margin-left: 6px; }
+
+  .kolom { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  #percakapan { padding-bottom: 180px; }
+
+  /* halaman kosong */
+  .sambutan { min-height: calc(100vh - 260px); display: grid; place-content: center; text-align: center; }
+  .sambutan h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sambutan p { color: var(--redup); margin: 0; }
+  .saran { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; text-align: left; }
+  .saran button {
+    border: 1px solid var(--garis); background: transparent; color: var(--teks); border-radius: 14px;
+    padding: 12px 14px; font: inherit; font-size: 14px; line-height: 1.45; cursor: pointer; text-align: left;
+  }
+  .saran button:hover { background: var(--gelembung); }
+  .saran small { display: block; color: var(--redup); font-size: 12px; margin-bottom: 2px; }
+  @media (max-width: 640px) { .saran { grid-template-columns: 1fr; } }
+
+  /* pesan */
+  .pengguna { display: flex; justify-content: flex-end; margin: 28px 0 18px; }
+  .pengguna div {
+    background: var(--gelembung); border-radius: 22px; padding: 10px 18px; max-width: 75%; white-space: pre-wrap;
+  }
+  .asisten { margin-bottom: 12px; }
+  .memuat { color: var(--redup); display: flex; align-items: center; gap: 8px; }
+  .titik { width: 8px; height: 8px; border-radius: 50%; background: var(--teks); animation: denyut 1.2s infinite; }
+  @keyframes denyut { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
+  .galat { color: #d33; }
+  .abstain-label {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--abstain); margin-bottom: 4px;
+  }
+
+  details.penalaran { margin-top: 14px; }
+  details.penalaran summary {
+    cursor: pointer; color: var(--redup); font-size: 14px; list-style: none; display: inline-flex; gap: 6px; align-items: center;
+  }
+  details.penalaran summary::-webkit-details-marker { display: none; }
+  details.penalaran summary::after { content: "›"; transition: transform 0.15s; display: inline-block; }
+  details.penalaran[open] summary::after { transform: rotate(90deg); }
+  ol.langkah { margin: 10px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--garis); list-style: none; }
+  ol.langkah li { padding: 6px 0 10px 12px; font-size: 15px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-top: 4px; font-size: 13px; color: var(--redup); }
+  .meta b { color: var(--teks); }
+
+  .sumber { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pil {
+    border: 0; background: var(--pil); color: var(--teks); border-radius: 999px; padding: 4px 11px;
+    font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; max-width: 100%;
+  }
+  .pil:hover { background: var(--pil-hover); }
+  .pil .mono { color: var(--redup); }
+  .pil.kecil { padding: 1px 8px; font-size: 12px; }
+  .lainnya { color: var(--redup); font-size: 13px; background: none; border: 0; cursor: pointer; padding: 4px 6px; }
+
+  /* input */
+  form { position: fixed; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, var(--latar) 30%); padding-top: 30px; }
+  .kotak {
+    display: flex; align-items: flex-end; gap: 8px; background: var(--input); border-radius: 26px;
+    padding: 10px 10px 10px 20px; box-shadow: var(--bayang);
+  }
+  textarea {
+    flex: 1; border: 0; outline: 0; resize: none; background: transparent; color: var(--teks);
+    font: inherit; line-height: 1.5; max-height: 200px; padding: 6px 0; height: 36px;
+  }
+  textarea::placeholder { color: var(--redup); }
+  .kirim {
+    width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--tombol); color: var(--tombol-teks);
+    display: grid; place-items: center; cursor: pointer; flex: none;
+  }
+  .kirim:disabled { opacity: 0.3; cursor: default; }
+  .kaki { text-align: center; color: var(--redup); font-size: 12px; padding: 8px 0 14px; }
+
+  /* panel sumber */
+  .tirai { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 3; }
+  .panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--latar);
+    border-left: 1px solid var(--garis); transform: translateX(100%); transition: transform 0.22s ease; z-index: 4;
+    display: flex; flex-direction: column;
+  }
+  body.buka .tirai { opacity: 1; pointer-events: auto; }
+  body.buka .panel { transform: none; }
+  .panel header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--garis); }
+  .panel header .judul { flex: 1; font-size: 15px; }
+  .tutup { border: 0; background: none; color: var(--teks); font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 8px; }
+  .tutup:hover { background: var(--gelembung); }
+  .panel .isi { padding: 18px 20px; overflow-y: auto; white-space: pre-wrap; font-size: 15px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<header>Tanya Aturan Camel Up <span>Kelompok 12 · qwen3:4b-instruct-2507</span></header>
+
+<main class="kolom" id="percakapan">
+  <section class="sambutan" id="sambutan">
+    <h1>Ada yang mau ditanyakan?</h1>
+    <p>Setiap jawaban dilengkapi langkah penalaran dan sumber dari korpus aturan.</p>
+    <div class="saran">
+      <button type="button"><small>Aturan dasar</small>Di akhir permainan, uang Ani 18 EP, Budi 18 EP, dan Cici 15 EP. Apakah Cici menang?</button>
+      <button type="button"><small>House rule</small>Satu camel unit berisi 4 unta berhenti di petak spectator tile sisi booing milik Rina. Berapa EP yang Rina terima?</button>
+      <button type="button"><small>Di luar korpus</small>Siapa perancang permainan Camel Up?</button>
+    </div>
+  </section>
+</main>
+
+<form id="form">
+  <div class="kolom">
+    <div class="kotak">
+      <textarea id="input" rows="1" placeholder="Tanyakan aturan Camel Up"></textarea>
+      <button class="kirim" id="kirim" aria-label="Kirim" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="kaki">Jawaban dibuat oleh model bahasa dan dapat keliru. Periksa sumbernya.</div>
+  </div>
+</form>
+
+<div class="tirai" id="tirai"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <header><span class="mono" id="panel-id"></span><span class="judul" id="panel-judul"></span><button class="tutup" id="tutup" aria-label="Tutup">×</button></header>
+  <div class="isi" id="panel-isi"></div>
+</aside>
+
+<script>
+  const percakapan = document.getElementById("percakapan");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const kirim = document.getElementById("kirim");
+
+  function el(tag, kelas, teks) {
+    const e = document.createElement(tag);
+    if (kelas) e.className = kelas;
+    if (teks !== undefined) e.textContent = teks;
+    return e;
+  }
+
+  const rapikanJudul = (judul) => judul.replace(/^\d+\.\s*/, "");
+
+  function bukaPanel(id, chunk) {
+    document.getElementById("panel-id").textContent = id;
+    document.getElementById("panel-judul").textContent = rapikanJudul(chunk.judul);
+    document.getElementById("panel-isi").textContent = chunk.teks;
+    document.body.classList.add("buka");
+  }
+  function tutupPanel() { document.body.classList.remove("buka"); }
+  document.getElementById("tutup").onclick = tutupPanel;
+  document.getElementById("tirai").onclick = tutupPanel;
+  document.addEventListener("keydown", (e) => e.key === "Escape" && tutupPanel());
+
+  function pilSumber(id, chunk, kecil) {
+    const b = el("button", "pil" + (kecil ? " kecil" : ""));
+    b.type = "button";
+    b.append(el("span", "mono", id));
+    if (!kecil) b.append(el("span", "", rapikanJudul(chunk.judul)));
+    b.onclick = () => bukaPanel(id, chunk);
+    return b;
+  }
+
+  function tampilkan(wadah, data) {
+    const k = data.keluaran;
+    wadah.replaceChildren();
+
+    if (k.abstain) wadah.append(el("div", "abstain-label", "Tidak ditemukan di korpus"));
+    wadah.append(el("div", "", k.jawaban));
+
+    if (k.langkah_penalaran.length) {
+      const d = el("details", "penalaran");
+      d.append(el("summary", "", `Langkah penalaran (${k.langkah_penalaran.length})`));
+      const ol = el("ol", "langkah");
+      const sudahTampil = new Set();
+      for (const l of k.langkah_penalaran) {
+        const li = el("li");
+        li.append(el("div", "", l.klaim));
+        const meta = el("div", "meta");
+        if (l.aturan) {
+          const a = el("span");
+          a.append(el("b", "mono", l.aturan));
+          // teks aturan cukup ditampilkan sekali per jawaban
+          if (!sudahTampil.has(l.aturan)) a.append(" " + (data.aturan[l.aturan] || ""));
+          sudahTampil.add(l.aturan);
+          meta.append(a);
+        }
+        for (const s of l.sitasi) meta.append(pilSumber(s, data.chunk[s], true));
+        li.append(meta);
+        ol.append(li);
+      }
+      d.append(ol);
+      wadah.append(d);
+    }
+
+    const sumber = el("div", "sumber");
+    for (const id of k.sitasi) sumber.append(pilSumber(id, data.chunk[id]));
+    const lain = k.chunk_terambil.filter((id) => !k.sitasi.includes(id));
+    if (lain.length) {
+      const t = el("button", "lainnya", `+${lain.length} chunk terambil lainnya`);
+      t.type = "button";
+      t.onclick = () => { t.replaceWith(...lain.map((id) => pilSumber(id, data.chunk[id]))); };
+      sumber.append(t);
+    }
+    wadah.append(sumber);
+
+    if (data.peringatan.length) wadah.append(el("p", "galat", "Peringatan format: " + data.peringatan.join("; ")));
+  }
+
+  async function ajukan(pertanyaan) {
+    document.getElementById("sambutan")?.remove();
+    const p = el("div", "pengguna");
+    p.append(el("div", "", pertanyaan));
+    const a = el("div", "asisten");
+    const muat = el("div", "memuat");
+    const teks = el("span", "", "Mencari di korpus…");
+    muat.append(el("span", "titik"), teks);
+    a.append(muat);
+    percakapan.append(p, a);
+    p.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const mulai = Date.now();
+    const jam = setInterval(() => (teks.textContent = `Mencari di korpus… ${Math.round((Date.now() - mulai) / 1000)} dtk`), 1000);
+    kirim.disabled = true;
+    input.disabled = true;
+    try {
+      const r = await fetch("/tanya", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pertanyaan }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.galat || "Permintaan gagal");
+      tampilkan(a, data);
+    } catch (e) {
+      a.replaceChildren(el("div", "galat", "Gagal: " + e.message));
+    } finally {
+      clearInterval(jam);
+      input.disabled = false;
+      input.focus();
+      aturTombol();
+    }
+  }
+
+  function aturTinggi() {
+    input.style.height = "36px";
+    input.style.height = Math.min(input.scrollHeight, 200) + "px";
+  }
+  function aturTombol() { kirim.disabled = !input.value.trim() || input.disabled; }
+
+  input.addEventListener("input", () => { aturTinggi(); aturTombol(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || input.disabled) return;
+    input.value = "";
+    aturTinggi();
+    aturTombol();
+    ajukan(q);
+  });
+  document.querySelectorAll(".saran button").forEach((b) => (b.onclick = () => ajukan(b.lastChild.textContent.trim())));
+</script>
+</body>
+</html>
