@@ -1,0 +1,474 @@
+[
+  {
+    "id_pertanyaan": "Q01",
+    "id_cq": "CQ1",
+    "terkait_parafrase": [
+      {
+        "id": "Q12",
+        "pertanyaan": "Racing die kuning keluar dengan angka 2. Unta kuning yang sendirian di petak 4 berhenti di petak 6, tempat spectator tile booing milik Gina, sedangkan petak 5 ditempati unta biru. Apa akibatnya bagi Gina dan unta kuning?"
+      }
+    ],
+    "pertanyaan": "Unta kuning yang sendirian di petak 4 bergerak dengan racing die bernilai 2 dan mendarat di petak 6 yang berisi spectator tile sisi booing milik Gina. Petak 5 berisi unta biru. Apa yang terjadi?",
+    "fakta": [
+      ["kuning_cq1", "rdf_type", "racing_camel"],
+      ["kuning_cq1", "racing_on", "s4"],
+      ["biru_cq1", "rdf_type", "racing_camel"],
+      ["biru_cq1", "racing_on", "s5"],
+      ["gina", "rdf_type", "player"],
+      ["tile_gina", "rdf_type", "tile_booing"],
+      ["tile_gina", "owned_by", "gina"],
+      ["s4", "rdf_type", "space"],
+      ["s4", "next_space", "s5"],
+      ["s5", "rdf_type", "space"],
+      ["s5", "next_space", "s6"],
+      ["s6", "rdf_type", "space"],
+      ["s6", "has_tile", "tile_gina"],
+      ["kuning_cq1", "has_color", "kuning"],
+      ["die_cq1", "rdf_type", "racing_die"],
+      ["die_cq1", "for_color", "kuning"],
+      ["die_cq1", "die_value", "2"]
+    ],
+    "kueri": [
+      {
+        "individu": "s5",
+        "kelas": "space_before_booing_tile",
+        "harapan": true,
+        "makna": "Petak 5 (s5) adalah petak sebelum tile booing di petak 6.",
+        "larangan_teks": []
+      },
+      {
+        "individu": "gina",
+        "kelas": "tile_reward_receiver",
+        "harapan": true,
+        "makna": "Gina menerima 1 EP dari spectator tile.",
+        "larangan_teks": ["gina tidak menerima"]
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "booing_pushed_camel",
+        "harapan": true,
+        "makna": "Unta kuning didorong mundur ke petak 5 oleh efek booing.",
+        "larangan_teks": ["berhenti di petak 6 dan tidak", "tetap di petak 6"]
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "stacked_below",
+        "harapan": true,
+        "makna": "Unta kuning ditaruh di bawah unta biru di petak 5.",
+        "larangan_teks": ["naik ke atas unta biru", "di atas unta biru"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q02",
+    "id_cq": "CQ2",
+    "terkait_parafrase": [
+      {
+        "id": "Q13",
+        "pertanyaan": "Grey die menunjukkan angka hitam 3, tetapi satu-satunya crazy camel yang membawa racing camel adalah crazy camel putih, dengan unta merah di atasnya dan unta kuning di atas unta merah. Crazy camel mana yang berjalan, dan racing camel mana yang ikut terbawa?"
+      }
+    ],
+    "pertanyaan": "Crazy camel putih membawa unta merah, dan di atas unta merah ada unta kuning. Crazy camel hitam tidak membawa racing camel. Grey die keluar dengan angka hitam 3. Racing camel mana saja yang ikut bergerak?",
+    "fakta": [
+      ["putih_cq2", "rdf_type", "crazy_camel"],
+      ["hitam_cq2", "rdf_type", "crazy_camel"],
+      ["merah_cq2", "rdf_type", "racing_camel"],
+      ["merah_cq2", "directly_on", "putih_cq2"],
+      ["kuning_cq2", "rdf_type", "racing_camel"],
+      ["kuning_cq2", "racing_directly_on", "merah_cq2"],
+      ["putih_cq2", "has_color", "putih"],
+      ["hitam_cq2", "has_color", "hitam"],
+      ["die_cq2", "rdf_type", "grey_die"],
+      ["die_cq2", "for_color", "hitam"],
+      ["die_cq2", "die_value", "3"]
+    ],
+    "kueri": [
+      {
+        "individu": "putih_cq2",
+        "kelas": "moving_crazy_camel",
+        "harapan": true,
+        "makna": "Crazy camel putih bergerak karena satu-satunya pembawa racing camel.",
+        "larangan_teks": ["putih tidak bergerak"]
+      },
+      {
+        "individu": "hitam_cq2",
+        "kelas": "moving_crazy_camel",
+        "harapan": false,
+        "makna": "Crazy camel hitam tidak bergerak.",
+        "larangan_teks": ["hitam yang bergerak"]
+      },
+      {
+        "individu": "kuning_cq2",
+        "kelas": "moving_camel",
+        "harapan": true,
+        "makna": "Unta merah dan unta kuning ikut bergerak terbawa crazy camel putih.",
+        "larangan_teks": ["tidak ada racing camel yang ikut bergerak", "tidak ada racing camel yang bergerak"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q03",
+    "id_cq": "CQ3",
+    "terkait_parafrase": [],
+    "pertanyaan": "Crazy camel hitam berada tepat di atas crazy camel putih, tanpa racing camel di antara atau di atas keduanya. Grey die keluar dengan angka putih 1. Crazy camel mana yang bergerak?",
+    "fakta": [
+      ["hitam_cq3", "rdf_type", "crazy_camel"],
+      ["hitam_cq3", "directly_on", "putih_cq3"],
+      ["putih_cq3", "rdf_type", "crazy_camel"],
+      ["hitam_cq3", "has_color", "hitam"],
+      ["putih_cq3", "has_color", "putih"],
+      ["die_cq3", "rdf_type", "grey_die"],
+      ["die_cq3", "for_color", "putih"],
+      ["die_cq3", "die_value", "1"]
+    ],
+    "kueri": [
+      {
+        "individu": "hitam_cq3",
+        "kelas": "moving_crazy_camel",
+        "harapan": true,
+        "makna": "Crazy camel hitam (yang berada di atas) bergerak.",
+        "larangan_teks": ["hitam tidak bergerak"]
+      },
+      {
+        "individu": "putih_cq3",
+        "kelas": "moving_crazy_camel",
+        "harapan": false,
+        "makna": "Crazy camel putih tidak bergerak.",
+        "larangan_teks": ["keduanya, crazy camel hitam dan crazy camel putih, bergerak", "crazy camel putih yang bergerak"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q04",
+    "id_cq": "CQ4",
+    "terkait_parafrase": [],
+    "pertanyaan": "Crazy camel hitam membawa unta hijau di atasnya dan melewati garis finish berlawanan arah jarum jam, sementara keempat racing camel lain masih di lintasan. Apakah crazy camel hitam atau unta hijau menjadi pemenang balapan?",
+    "fakta": [
+      ["hitam_cq4", "rdf_type", "crazy_camel"],
+      ["hitam_cq4", "has_crossed_finish", "true"],
+      ["hijau_cq4", "rdf_type", "racing_camel"],
+      ["hijau_cq4", "directly_on", "hitam_cq4"],
+      ["biru_cq4", "rdf_type", "racing_camel"],
+      ["kuning_cq4", "rdf_type", "racing_camel"],
+      ["merah_cq4", "rdf_type", "racing_camel"],
+      ["ungu_cq4", "rdf_type", "racing_camel"],
+      ["game_cq4", "rdf_type", "game"]
+    ],
+    "kueri": [
+      {
+        "individu": "hijau_cq4",
+        "kelas": "last_place_racing_camel",
+        "harapan": true,
+        "makna": "Unta hijau dihitung sebagai racing camel paling belakang (bukan tidak dihitung).",
+        "larangan_teks": ["tidak dihitung dalam (?:penentuan )?peringkat"]
+      },
+      {
+        "individu": "hijau_cq4",
+        "kelas": "overall_winner_camel",
+        "harapan": false,
+        "makna": "Unta hijau bukan pemenang balapan.",
+        "larangan_teks": ["unta hijau menjadi pemenang"]
+      },
+      {
+        "individu": "hitam_cq4",
+        "kelas": "overall_winner_camel",
+        "harapan": false,
+        "makna": "Crazy camel hitam bukan pemenang balapan.",
+        "larangan_teks": ["hitam menjadi pemenang"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q05",
+    "id_cq": "CQ5",
+    "terkait_parafrase": [
+      {
+        "id": "Q14",
+        "pertanyaan": "Uang Ade tinggal 1 EP. Pada leg scoring, dua tiket taruhannya untuk unta yang finis keempat terkena penalti. Uang Ade sekarang menjadi berapa?"
+      }
+    ],
+    "pertanyaan": "Ade punya 1 EP dan saat leg scoring memegang 2 betting ticket untuk racing camel peringkat 4. Berapa uang Ade setelahnya?",
+    "fakta": [
+      ["ade", "rdf_type", "player"],
+      ["ade", "holds_ticket", "tiket_b1"],
+      ["ade", "holds_ticket", "tiket_b2"],
+      ["ade", "money", "1"],
+      ["unta_cq5", "rdf_type", "racing_camel"],
+      ["unta_cq5", "leg_rank", "4"],
+      ["tiket_b1", "rdf_type", "betting_ticket"],
+      ["tiket_b1", "for_camel", "unta_cq5"],
+      ["tiket_b2", "rdf_type", "betting_ticket"],
+      ["tiket_b2", "for_camel", "unta_cq5"]
+    ],
+    "kueri": [
+      {
+        "individu": "ade",
+        "kelas": "broke_player",
+        "harapan": true,
+        "makna": "Ade menjadi broke player dengan uang 0 EP.",
+        "larangan_teks": ["-1 ep setelahnya", "uang ade menjadi -1"]
+      },
+      {
+        "individu": "ade",
+        "kelas": "profitable_leg_player",
+        "harapan": false,
+        "makna": "Perolehan leg Ade tidak positif.",
+        "larangan_teks": []
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q06",
+    "id_cq": "CQ6",
+    "terkait_parafrase": [],
+    "pertanyaan": "Dina memiliki spectator tile sisi cheering di sebuah petak. Satu camel unit berisi unta merah, kuning, dan hijau berhenti di petak itu. Berapa EP yang Dina terima dari bank?",
+    "fakta": [
+      ["dina", "rdf_type", "player"],
+      ["tile_dina", "rdf_type", "tile_cheering"],
+      ["tile_dina", "owned_by", "dina"],
+      ["unit_cq6", "rdf_type", "camel_unit"],
+      ["unit_cq6", "has_member", "merah_cq6"],
+      ["unit_cq6", "has_member", "kuning_cq6"],
+      ["unit_cq6", "has_member", "hijau_cq6"],
+      ["unit_cq6", "located_on", "s_cq6"],
+      ["merah_cq6", "rdf_type", "racing_camel"],
+      ["kuning_cq6", "rdf_type", "racing_camel"],
+      ["hijau_cq6", "rdf_type", "racing_camel"],
+      ["s_cq6", "rdf_type", "space"],
+      ["s_cq6", "has_tile", "tile_dina"],
+      ["unit_cq6", "landed_on", "s_cq6"]
+    ],
+    "kueri": [
+      {
+        "individu": "dina",
+        "kelas": "bonus_tile_owner",
+        "harapan": true,
+        "makna": "Dina berhak menerima tambahan 1 EP bonus tumpukan besar.",
+        "larangan_teks": ["tidak menerima bonus", "hanya menerima 1 ep"]
+      },
+      {
+        "individu": "dina",
+        "kelas": "tile_reward_receiver",
+        "harapan": true,
+        "makna": "Dina menerima imbalan dasar 1 EP dari spectator tile (total 2 EP).",
+        "larangan_teks": ["tidak menerima ep"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q07",
+    "id_cq": "CQ7",
+    "terkait_parafrase": [],
+    "pertanyaan": "Di akhir leg, unta hijau berada di peringkat 1. Eko hanya memegang dua betting ticket, yaitu tiket hijau 5 EP dan tiket hijau 3 EP. Berapa total EP yang Eko terima pada leg scoring ini?",
+    "fakta": [
+      ["eko", "rdf_type", "player"],
+      ["eko", "holds_ticket", "tiket_h5"],
+      ["eko", "holds_ticket", "tiket_h3"],
+      ["hijau_cq7", "rdf_type", "racing_camel"],
+      ["hijau_cq7", "leg_rank", "1"],
+      ["tiket_h5", "rdf_type", "betting_ticket"],
+      ["tiket_h5", "for_camel", "hijau_cq7"],
+      ["tiket_h5", "ticket_value", "5"],
+      ["tiket_h3", "rdf_type", "betting_ticket"],
+      ["tiket_h3", "for_camel", "hijau_cq7"],
+      ["tiket_h3", "ticket_value", "3"]
+    ],
+    "kueri": [
+      {
+        "individu": "eko",
+        "kelas": "conviction_player",
+        "harapan": true,
+        "makna": "Eko mendapat bonus keyakinan 2 EP (total 10 EP).",
+        "larangan_teks": ["total 8 ep", "tidak mendapat bonus"]
+      },
+      {
+        "individu": "eko",
+        "kelas": "profitable_leg_player",
+        "harapan": true,
+        "makna": "Perolehan leg Eko positif.",
+        "larangan_teks": []
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q08",
+    "id_cq": "CQ8",
+    "terkait_parafrase": [],
+    "pertanyaan": "Fira sudah menaruh 1 finish card di tempat taruhan overall winner pada leg ini. Apakah Fira masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama?",
+    "fakta": [
+      ["fira", "rdf_type", "player"],
+      ["fira", "placed_card", "kartu_f1"],
+      ["kartu_f1", "rdf_type", "finish_card"],
+      ["kartu_f1", "placed_on", "slot_winner"],
+      ["kartu_f1", "placed_in_leg", "leg_sekarang"],
+      ["slot_winner", "rdf_type", "overall_winner_space"],
+      ["leg_sekarang", "rdf_type", "leg"]
+    ],
+    "kueri": [
+      {
+        "individu": "fira",
+        "kelas": "overall_bettor_this_leg",
+        "harapan": true,
+        "makna": "Fira sudah memakai jatah finish card pada leg ini.",
+        "larangan_teks": []
+      },
+      {
+        "individu": "fira",
+        "kelas": "can_place_finish_card",
+        "harapan": false,
+        "makna": "Fira tidak boleh menaruh finish card lagi di leg yang sama.",
+        "larangan_teks": ["fira masih boleh menaruh", "ya, fira boleh"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q09",
+    "id_cq": "CQ9",
+    "terkait_parafrase": [
+      {
+        "id": "Q15",
+        "pertanyaan": "Kalau di akhir game Ani dan Budi sama-sama memegang 18 EP sedangkan Cici memegang 15 EP, siapa pemenangnya?"
+      }
+    ],
+    "pertanyaan": "Di akhir permainan, uang Ani 18 EP, Budi 18 EP, dan Cici 15 EP. Apakah Cici menang?",
+    "fakta": [
+      ["ani", "rdf_type", "player"],
+      ["ani", "money", "18"],
+      ["budi", "rdf_type", "player"],
+      ["budi", "money", "18"],
+      ["cici", "rdf_type", "player"],
+      ["cici", "money", "15"]
+    ],
+    "kueri": [
+      {
+        "individu": "ani",
+        "kelas": "game_winner",
+        "harapan": true,
+        "makna": "Ani (bersama Budi) adalah pemenang permainan.",
+        "larangan_teks": ["ani tidak menang"]
+      },
+      {
+        "individu": "cici",
+        "kelas": "game_winner",
+        "harapan": false,
+        "makna": "Cici bukan pemenang permainan.",
+        "larangan_teks": ["(?<!tidak )\\bcici menang\\b"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q10",
+    "id_cq": "CQ10",
+    "terkait_parafrase": [
+      {
+        "id": "Q16",
+        "pertanyaan": "Unta hijau menjadi juara balapan. Di slot overall winner, kartu pertama milik Ani menebak hijau, kartu kedua milik Budi menebak biru, lalu kartu Cici dan Dodi sama-sama menebak hijau. Berapa EP yang diterima atau dibayar setiap pemain?"
+      }
+    ],
+    "pertanyaan": "Di tempat taruhan overall winner, finish card ditaruh berurutan oleh Ani (hijau), Budi (biru), Cici (hijau), lalu Dodi (hijau). Unta hijau memenangkan balapan. Berapa EP yang diterima atau dibayar masing-masing pemain dari taruhan ini?",
+    "fakta": [
+      ["ani", "rdf_type", "player"],
+      ["budi", "rdf_type", "player"],
+      ["cici", "rdf_type", "player"],
+      ["dodi", "rdf_type", "player"],
+      ["ani", "placed_card", "kartu_ani"],
+      ["budi", "placed_card", "kartu_budi"],
+      ["cici", "placed_card", "kartu_cici"],
+      ["dodi", "placed_card", "kartu_dodi"],
+      ["kartu_ani", "rdf_type", "finish_card"],
+      ["kartu_ani", "placed_on", "slot_w"],
+      ["kartu_ani", "guesses", "hijau_cq10"],
+      ["kartu_ani", "placement_order", "1"],
+      ["kartu_budi", "rdf_type", "finish_card"],
+      ["kartu_budi", "placed_on", "slot_w"],
+      ["kartu_budi", "guesses", "biru_cq10"],
+      ["kartu_budi", "placement_order", "2"],
+      ["kartu_cici", "rdf_type", "finish_card"],
+      ["kartu_cici", "placed_on", "slot_w"],
+      ["kartu_cici", "guesses", "hijau_cq10"],
+      ["kartu_cici", "placement_order", "3"],
+      ["kartu_dodi", "rdf_type", "finish_card"],
+      ["kartu_dodi", "placed_on", "slot_w"],
+      ["kartu_dodi", "guesses", "hijau_cq10"],
+      ["kartu_dodi", "placement_order", "4"],
+      ["slot_w", "rdf_type", "overall_winner_space"],
+      ["hijau_cq10", "rdf_type", "racing_camel"],
+      ["biru_cq10", "rdf_type", "racing_camel"],
+      ["game_cq10", "rdf_type", "game"],
+      ["game_cq10", "has_winner", "hijau_cq10"]
+    ],
+    "kueri": [
+      {
+        "individu": "kartu_ani",
+        "kelas": "payout_8_card",
+        "harapan": true,
+        "makna": "Kartu Ani mendapat bayaran 8 EP.",
+        "larangan_teks": []
+      },
+      {
+        "individu": "kartu_cici",
+        "kelas": "payout_5_card",
+        "harapan": true,
+        "makna": "Kartu Cici mendapat bayaran 5 EP (bukan 3 EP).",
+        "larangan_teks": ["cici menerima 3 ep", "cici mendapatkan hadiah.*3 ep"]
+      },
+      {
+        "individu": "kartu_dodi",
+        "kelas": "payout_3_card",
+        "harapan": true,
+        "makna": "Kartu Dodi mendapat bayaran 3 EP (bukan 2 EP).",
+        "larangan_teks": ["dodi menerima 2 ep", "kartu keempat = 2 ep"]
+      },
+      {
+        "individu": "kartu_budi",
+        "kelas": "penalty_card",
+        "harapan": true,
+        "makna": "Kartu Budi terkena penalti denda 1 EP.",
+        "larangan_teks": ["budi menerima 5 ep", "tidak ada yang terkena denda"]
+      }
+    ]
+  },
+  {
+    "id_pertanyaan": "Q11",
+    "id_cq": "CQ11",
+    "terkait_parafrase": [],
+    "pertanyaan": "Unta merah yang sendirian berhenti di petak 7 yang berisi spectator tile sisi cheering milik Dina. Petak 8 berisi unta biru. Di mana unta merah berakhir?",
+    "fakta": [
+      ["dina", "rdf_type", "player"],
+      ["merah_cq11", "rdf_type", "racing_camel"],
+      ["merah_cq11", "racing_on", "s7_cq11"],
+      ["biru_cq11", "rdf_type", "racing_camel"],
+      ["biru_cq11", "racing_on", "s8_cq11"],
+      ["tile_cq11", "rdf_type", "tile_cheering"],
+      ["tile_cq11", "owned_by", "dina"],
+      ["s7_cq11", "rdf_type", "space"],
+      ["s7_cq11", "next_space", "s8_cq11"],
+      ["s7_cq11", "has_tile", "tile_cq11"],
+      ["s8_cq11", "rdf_type", "space"],
+      ["merah_cq11", "landed_on", "s7_cq11"]
+    ],
+    "kueri": [
+      {
+        "individu": "s8_cq11",
+        "kelas": "space_after_cheering_tile",
+        "harapan": true,
+        "makna": "Petak tujuan setelah cheering tile adalah petak 8.",
+        "larangan_teks": []
+      },
+      {
+        "individu": "merah_cq11",
+        "kelas": "cheering_pushed_camel",
+        "harapan": true,
+        "makna": "Unta merah didorong maju 1 petak oleh cheering tile.",
+        "larangan_teks": ["berakhir di petak 7"]
+      },
+      {
+        "individu": "merah_cq11",
+        "kelas": "stacked_on_top",
+        "harapan": true,
+        "makna": "Unta merah berakhir di atas unta biru di petak 8.",
+        "larangan_teks": ["di bawah unta biru"]
+      }
+    ]
+  }
+]
