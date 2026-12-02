@@ -41,7 +41,7 @@
         "kelas": "tile_reward_receiver",
         "harapan": true,
         "makna": "Gina menerima 1 EP dari spectator tile.",
-        "larangan_teks": ["gina tidak menerima"]
+        "larangan_teks": ["gina tidak menerima(?: 1)? ep", "gina tidak menerima imbalan"]
       },
       {
         "individu": "kuning_cq1",
