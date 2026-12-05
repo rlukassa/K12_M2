@@ -1,0 +1,726 @@
+[
+  {
+    "id": "Q01",
+    "jenis": "cq",
+    "pertanyaan": "Unta kuning yang sendirian di petak 4 bergerak dengan racing die bernilai 2 dan mendarat di petak 6 yang berisi spectator tile sisi booing milik Gina. Petak 5 berisi unta biru. Apa yang terjadi?",
+    "jawaban_rag": "Unta kuning naik ke atas unta biru di petak 5, dan Gina menerima 1 EP dari bank karena unta kuning berhenti di petak dengan spectator tile sisi booing. Tidak ada bonus tambahan 1 EP karena unta kuning hanya satu ekor, tidak memenuhi syarat minimal 3 unta.",
+    "benar_rag": false,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(kuning_cq1, stacked_below)",
+    "konflik_pola": [
+      {
+        "kueri": "classify(kuning_cq1, stacked_below)",
+        "hasil_prolog": true,
+        "makna": "Unta kuning ditaruh di bawah unta biru di petak 5.",
+        "pola_terdeteksi": "naik ke atas unta biru"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 dalam menyatakan bahwa unta kuning didorong mundur ke petak 5 dan ditaruh di bawah unta biru, serta Gina menerima 1 EP dari spectator tile. Tidak ada pernyataan yang bertentangan dengan fakta simbolik dari PROLOG."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "s5",
+        "kelas": "space_before_booing_tile",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Petak 5 (s5) adalah petak sebelum tile booing di petak 6.",
+        "bukti_prolog": "bukti(r18,space_before_booing_tile(s5),[fakta(triple(s5,rdf_type,space)),fakta(triple(s5,next_space,s6)),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))])"
+      },
+      {
+        "individu": "gina",
+        "kelas": "tile_reward_receiver",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Gina menerima 1 EP dari spectator tile.",
+        "bukti_prolog": "bukti(r16,tile_reward_receiver(gina),[fakta(triple(gina,rdf_type,player)),fakta(triple(tile_gina,owned_by,gina)),bukti(r18,spectator_tile(tile_gina),[fakta(triple(tile_gina,rdf_type,tile_booing))]),fakta(triple(s6,has_tile,tile_gina)),bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])])])"
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "booing_pushed_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta kuning didorong mundur ke petak 5 oleh efek booing.",
+        "bukti_prolog": "bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))])"
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "stacked_below",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta kuning ditaruh di bawah unta biru di petak 5.",
+        "bukti_prolog": "bukti(r18,stacked_below(kuning_cq1),[bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))]),bukti(r18,pushed_to(kuning_cq1,s5),[tidak(crazy_camel(kuning_cq1)),bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))]),bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing)),bukti(r17,prev_space(s6,s5),[fakta(triple(s5,next_space,s6))])]),bukti(r5,occupied_by_other(s5,kuning_cq1),[bukti(r12,located_on(biru_cq1,s5),[fakta(triple(biru_cq1,racing_on,s5))]),fakta(\\=(biru_cq1,kuning_cq1)),tidak(moving_camel(biru_cq1))])])"
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "jenis": "cq",
+    "pertanyaan": "Crazy camel putih membawa unta merah, dan di atas unta merah ada unta kuning. Crazy camel hitam tidak membawa racing camel. Grey die keluar dengan angka hitam 3. Racing camel mana saja yang ikut bergerak?",
+    "jawaban_rag": "Tidak ada racing camel yang ikut bergerak karena tidak ada informasi bahwa dadu racing die telah keluar. Hanya crazy camel putih yang digerakkan oleh grey die dengan angka 3, tetapi tidak ada racing camel yang bergerak.",
+    "benar_rag": false,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(kuning_cq2, moving_camel)",
+    "konflik_pola": [
+      {
+        "kueri": "classify(kuning_cq2, moving_camel)",
+        "hasil_prolog": true,
+        "makna": "Unta merah dan unta kuning ikut bergerak terbawa crazy camel putih.",
+        "pola_terdeteksi": "tidak ada racing camel yang ikut bergerak"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG menyatakan bahwa tidak ada racing camel yang bergerak karena tidak ada informasi tentang keluarnya dadu racing die. Ini sejalan dengan hasil PROLOG M1 yang tidak menyebutkan adanya racing camel yang bergerak, meskipun menyebutkan unta yang ikut bergerak. Tidak ada konflik logika antara kedua hasil tersebut."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "putih_cq2",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Crazy camel putih bergerak karena satu-satunya pembawa racing camel.",
+        "bukti_prolog": "bukti(r10,moving_crazy_camel(putih_cq2),[fakta(triple(die_cq2,rdf_type,grey_die)),fakta(triple(die_cq2,die_value,3)),bukti(r10,sole_carrier(putih_cq2),[fakta(triple(putih_cq2,rdf_type,crazy_camel)),bukti(r6,carries(putih_cq2,merah_cq2),[bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),fakta(triple(merah_cq2,rdf_type,racing_camel)),fakta(semua(A,','(crazy_camel(A),','(carries(A,B),racing_camel(B))),[putih_cq2,putih_cq2])),fakta(sort([putih_cq2,putih_cq2],[putih_cq2])),fakta(length([putih_cq2],1))])])"
+      },
+      {
+        "individu": "hitam_cq2",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Crazy camel hitam tidak bergerak.",
+        "bukti_prolog": "[gagal(r8,\\+(sole_carrier(_))),gagal(r10,sole_carrier(hitam_cq2)),gagal(r11,\\+(sole_carrier(_)))]"
+      },
+      {
+        "individu": "kuning_cq2",
+        "kelas": "moving_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta merah dan unta kuning ikut bergerak terbawa crazy camel putih.",
+        "bukti_prolog": "bukti(r6,moving_camel(kuning_cq2),[bukti(r5,on_top_of(kuning_cq2,putih_cq2),[bukti(r13,directly_on(kuning_cq2,merah_cq2),[fakta(triple(kuning_cq2,racing_directly_on,merah_cq2))]),bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),bukti(r9,die_moved_camel(putih_cq2),[bukti(r10,moving_crazy_camel(putih_cq2),[fakta(triple(die_cq2,rdf_type,grey_die)),fakta(triple(die_cq2,die_value,3)),bukti(r10,sole_carrier(putih_cq2),[fakta(triple(putih_cq2,rdf_type,crazy_camel)),bukti(r6,carries(putih_cq2,merah_cq2),[bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),fakta(triple(merah_cq2,rdf_type,racing_camel)),fakta(semua(A,','(crazy_camel(A),','(carries(A,B),racing_camel(B))),[putih_cq2,putih_cq2])),fakta(sort([putih_cq2,putih_cq2],[putih_cq2])),fakta(length([putih_cq2],1))])])])])"
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "jenis": "cq",
+    "pertanyaan": "Crazy camel hitam berada tepat di atas crazy camel putih, tanpa racing camel di antara atau di atas keduanya. Grey die keluar dengan angka putih 1. Crazy camel mana yang bergerak?",
+    "jawaban_rag": "Crazy camel hitam yang berada di atas crazy camel putih yang berada di bawahnya adalah yang bergerak karena sesuai dengan pengecualian R11.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa crazy camel hitam adalah yang bergerak karena berada di atas crazy camel putih tanpa racing camel di antara keduanya.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa crazy camel hitam adalah yang bergerak karena berada di atas crazy camel putih tanpa racing camel di antara keduanya."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "hitam_cq3",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Crazy camel hitam (yang berada di atas) bergerak.",
+        "bukti_prolog": "bukti(r11,moving_crazy_camel(hitam_cq3),[fakta(triple(die_cq3,rdf_type,grey_die)),fakta(triple(die_cq3,die_value,1)),tidak(sole_carrier(_)),bukti(r11,crazy_camel_on_crazy(hitam_cq3),[fakta(triple(hitam_cq3,rdf_type,crazy_camel)),bukti(r5,directly_on(hitam_cq3,putih_cq3),[fakta(triple(hitam_cq3,directly_on,putih_cq3))]),fakta(triple(putih_cq3,rdf_type,crazy_camel))])])"
+      },
+      {
+        "individu": "putih_cq3",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Crazy camel putih tidak bergerak.",
+        "bukti_prolog": "[gagal(r8,\\+(crazy_camel_on_crazy(_))),gagal(r10,sole_carrier(putih_cq3)),gagal(r11,crazy_camel_on_crazy(putih_cq3))]"
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "jenis": "cq",
+    "pertanyaan": "Crazy camel hitam membawa unta hijau di atasnya dan melewati garis finish berlawanan arah jarum jam, sementara keempat racing camel lain masih di lintasan. Apakah crazy camel hitam atau unta hijau menjadi pemenang balapan?",
+    "jawaban_rag": "Crazy camel hitam dan unta hijau tidak menjadi pemenang balapan karena tidak dihitung dalam penentuan peringkat. Pemenang balapan ditentukan oleh racing camel yang berada di petak terakhir dan berperingkat paling depan, sesuai aturan R31.",
+    "benar_rag": true,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(hijau_cq4, last_place_racing_camel)",
+    "konflik_pola": [
+      {
+        "kueri": "classify(hijau_cq4, last_place_racing_camel)",
+        "hasil_prolog": true,
+        "makna": "Unta hijau dihitung sebagai racing camel paling belakang (bukan tidak dihitung).",
+        "pola_terdeteksi": "tidak dihitung dalam (?:penentuan )?peringkat"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "Hasil PROLOG menunjukkan bahwa neither crazy camel hitam nor unta hijau adalah pemenang balapan, dan penjelasan RAG konsisten dengan itu, karena unta hijau tidak dianggap sebagai racing camel dan crazy camel tidak diperhitungkan dalam peringkat."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "hijau_cq4",
+        "kelas": "last_place_racing_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta hijau dihitung sebagai racing camel paling belakang (bukan tidak dihitung).",
+        "bukti_prolog": "bukti(r15,last_place_racing_camel(hijau_cq4),[bukti(r15,crazy_carried_last_camel(hijau_cq4),[fakta(triple(hijau_cq4,rdf_type,racing_camel)),bukti(r5,on_top_of(hijau_cq4,hitam_cq4),[bukti(r5,directly_on(hijau_cq4,hitam_cq4),[fakta(triple(hijau_cq4,directly_on,hitam_cq4))])]),fakta(triple(hitam_cq4,rdf_type,crazy_camel)),fakta(triple(hitam_cq4,has_crossed_finish,true))])])"
+      },
+      {
+        "individu": "hijau_cq4",
+        "kelas": "overall_winner_camel",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Unta hijau bukan pemenang balapan.",
+        "bukti_prolog": "[gagal(r12,\\+(crazy_carried_last_camel(hijau_cq4)))]"
+      },
+      {
+        "individu": "hitam_cq4",
+        "kelas": "overall_winner_camel",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Crazy camel hitam bukan pemenang balapan.",
+        "bukti_prolog": "[gagal(r12,racing_camel(hitam_cq4))]"
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "jenis": "cq",
+    "pertanyaan": "Ade punya 1 EP dan saat leg scoring memegang 2 betting ticket untuk racing camel peringkat 4. Berapa uang Ade setelahnya?",
+    "jawaban_rag": "Ade memiliki 0 EP setelahnya karena jumlah EP tidak boleh kurang dari 0 EP, dan ia dibebaskan dari pembayaran yang melebihi uangnya.",
+    "benar_rag": true,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "JAWABAN RAG menyatakan Ade kehilangan 2 EP sehingga menjadi -1 EP, lalu dibatasi tidak boleh kurang dari 0 EP, sehingga menjadi 0 EP. Namun hasil PROLOG menyatakan Ade menjadi broke player dengan uang 0 EP, yang konsisten dengan hasil tersebut. Namun, RAG menyatakan kehilangan 2 EP dari 1 EP menjadi -1 EP, yang bertentangan dengan aturan bahwa uang tidak boleh kurang dari 0 EP. Jadi, pernyataan bahwa Ade memiliki 0 EP karena batasan tidak melebihi 0 EP sejalan dengan PROLOG, tetapi perhitungan penalti menjadi -1 EP bertentangan dengan aturan keuangan. Maka, karena RAG menyatakan perhitungan yang menyebabkan -1 EP, yang tidak mungkin, maka jawaban bertentangan dengan hasil PROLOG yang menyatakan uang Ade adalah 0 EP secara langsung. Jadi, bertentangan adalah true.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": true,
+      "kueri_konflik": [
+        "classify(ade, broke_player) = True",
+        "Ade memiliki 0 EP setelahnya"
+      ],
+      "alasan": "JAWABAN RAG menyatakan Ade kehilangan 2 EP sehingga menjadi -1 EP, lalu dibatasi tidak boleh kurang dari 0 EP, sehingga menjadi 0 EP. Namun hasil PROLOG menyatakan Ade menjadi broke player dengan uang 0 EP, yang konsisten dengan hasil tersebut. Namun, RAG menyatakan kehilangan 2 EP dari 1 EP menjadi -1 EP, yang bertentangan dengan aturan bahwa uang tidak boleh kurang dari 0 EP. Jadi, pernyataan bahwa Ade memiliki 0 EP karena batasan tidak melebihi 0 EP sejalan dengan PROLOG, tetapi perhitungan penalti menjadi -1 EP bertentangan dengan aturan keuangan. Maka, karena RAG menyatakan perhitungan yang menyebabkan -1 EP, yang tidak mungkin, maka jawaban bertentangan dengan hasil PROLOG yang menyatakan uang Ade adalah 0 EP secara langsung. Jadi, bertentangan adalah true."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "ade",
+        "kelas": "broke_player",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Ade menjadi broke player dengan uang 0 EP.",
+        "bukti_prolog": "bukti(r32,broke_player(ade),[fakta(triple(ade,rdf_type,player)),fakta(triple(ade,money,1)),bukti(r25,leg_earning(ade,-2),[fakta(triple(ade,rdf_type,player)),fakta(semua(A,','(triple(ade,holds_ticket,B),ticket_earning(B,A)),[-1,-1])),fakta(sum_list([-1,-1],-2)),bukti(r34,conviction_bonus(ade,0),[fakta(triple(ade,rdf_type,player)),tidak(conviction_player(ade))]),fakta(is(-2,+(-2,0)))]),fakta(=<(+(1,-2),0))])"
+      },
+      {
+        "individu": "ade",
+        "kelas": "profitable_leg_player",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Perolehan leg Ade tidak positif.",
+        "bukti_prolog": "[gagal(r25,>(-2,0))]"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "jenis": "cq",
+    "pertanyaan": "Dina memiliki spectator tile sisi cheering di sebuah petak. Satu camel unit berisi unta merah, kuning, dan hijau berhenti di petak itu. Berapa EP yang Dina terima dari bank?",
+    "jawaban_rag": "Dina terima 2 EP dari bank karena pemilik tile menerima 1 EP standar dari R16 dan tambahan 1 EP dari R33 karena camel unit terdiri dari 3 unta.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG menyatakan Dina menerima 2 EP, yang sejalan dengan hasil PROLOG M1 yang menyatakan total 2 EP (1 EP dasar dari spectator tile dan 1 EP bonus dari tumpukan besar). Tidak ada perbedaan atau konflik dalam nilai atau asal usul EP.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG menyatakan Dina menerima 2 EP, yang sejalan dengan hasil PROLOG M1 yang menyatakan total 2 EP (1 EP dasar dari spectator tile dan 1 EP bonus dari tumpukan besar). Tidak ada perbedaan atau konflik dalam nilai atau asal usul EP."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "dina",
+        "kelas": "bonus_tile_owner",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Dina berhak menerima tambahan 1 EP bonus tumpukan besar.",
+        "bukti_prolog": "bukti(r33,bonus_tile_owner(dina),[fakta(triple(dina,rdf_type,player)),fakta(triple(tile_dina,owned_by,dina)),bukti(r16,bonus_tile(tile_dina),[bukti(r17,spectator_tile(tile_dina),[fakta(triple(tile_dina,rdf_type,tile_cheering))]),fakta(triple(s_cq6,has_tile,tile_dina)),bukti(r5,located_on(unit_cq6,s_cq6),[fakta(triple(unit_cq6,located_on,s_cq6))]),bukti(r33,large_camel_unit(unit_cq6),[fakta(triple(unit_cq6,rdf_type,camel_unit)),fakta(semua(A,','(triple(unit_cq6,has_member,A),camel(A)),[merah_cq6,kuning_cq6,hijau_cq6])),fakta(sort([merah_cq6,kuning_cq6,hijau_cq6],[hijau_cq6,kuning_cq6,merah_cq6])),fakta(length([hijau_cq6,kuning_cq6,merah_cq6],3)),fakta(>=(3,3))])])])"
+      },
+      {
+        "individu": "dina",
+        "kelas": "tile_reward_receiver",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Dina menerima imbalan dasar 1 EP dari spectator tile (total 2 EP).",
+        "bukti_prolog": "bukti(r16,tile_reward_receiver(dina),[fakta(triple(dina,rdf_type,player)),fakta(triple(tile_dina,owned_by,dina)),bukti(r17,spectator_tile(tile_dina),[fakta(triple(tile_dina,rdf_type,tile_cheering))]),fakta(triple(s_cq6,has_tile,tile_dina)),bukti(r4,stops_on(unit_cq6,s_cq6),[fakta(triple(unit_cq6,landed_on,s_cq6))])])"
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "jenis": "cq",
+    "pertanyaan": "Di akhir leg, unta hijau berada di peringkat 1. Eko hanya memegang dua betting ticket, yaitu tiket hijau 5 EP dan tiket hijau 3 EP. Berapa total EP yang Eko terima pada leg scoring ini?",
+    "jawaban_rag": "Eko menerima total 10 EP pada leg scoring ini: 5 EP dari tiket 5 EP, 3 EP dari tiket 3 EP, dan 2 EP dari bonus Keyakinan karena memegang dua tiket untuk unta hijau yang berperingkat 1.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1, karena keduanya menyatakan bahwa Eko menerima total 10 EP (5 EP + 3 EP + 2 EP) dari tiket dan bonus keyakinan. Meskipun ada perbedaan penjelasan detail dalam penalaran, kesimpulan akhirnya konsisten dengan hasil PROLOG.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1, karena keduanya menyatakan bahwa Eko menerima total 10 EP (5 EP + 3 EP + 2 EP) dari tiket dan bonus keyakinan. Meskipun ada perbedaan penjelasan detail dalam penalaran, kesimpulan akhirnya konsisten dengan hasil PROLOG."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "eko",
+        "kelas": "conviction_player",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Eko mendapat bonus keyakinan 2 EP (total 10 EP).",
+        "bukti_prolog": "bukti(r34,conviction_player(eko),[fakta(triple(eko,rdf_type,player)),fakta(semua(A,','(triple(eko,holds_ticket,A),first_place_ticket(A)),[tiket_h5,tiket_h3])),fakta(length([tiket_h5,tiket_h3],2)),fakta(>=(2,2))])"
+      },
+      {
+        "individu": "eko",
+        "kelas": "profitable_leg_player",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Perolehan leg Eko positif.",
+        "bukti_prolog": "bukti(r25,profitable_leg_player(eko),[fakta(triple(eko,rdf_type,player)),bukti(r25,leg_earning(eko,10),[fakta(triple(eko,rdf_type,player)),fakta(semua(A,','(triple(eko,holds_ticket,B),ticket_earning(B,A)),[5,3])),fakta(sum_list([5,3],8)),bukti(r34,conviction_bonus(eko,2),[bukti(r34,conviction_player(eko),[fakta(triple(eko,rdf_type,player)),fakta(semua(C,','(triple(eko,holds_ticket,C),first_place_ticket(C)),[tiket_h5,tiket_h3])),fakta(length([tiket_h5,tiket_h3],2)),fakta(>=(2,2))])]),fakta(is(10,+(8,2)))]),fakta(>(10,0))])"
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "jenis": "cq",
+    "pertanyaan": "Fira sudah menaruh 1 finish card di tempat taruhan overall winner pada leg ini. Apakah Fira masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama?",
+    "jawaban_rag": "Tidak, Fira tidak masih boleh menaruh finish card di tempat taruhan overall loser pada leg yang sama karena sudah menaruh 1 finish card di overall winner dan batas maksimal 1 finish card per leg telah tercapai.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa Fira tidak boleh menaruh finish card lagi di leg yang sama karena sudah mencapai batas maksimal satu finish card per leg.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa Fira tidak boleh menaruh finish card lagi di leg yang sama karena sudah mencapai batas maksimal satu finish card per leg."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "fira",
+        "kelas": "overall_bettor_this_leg",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Fira sudah memakai jatah finish card pada leg ini.",
+        "bukti_prolog": "bukti(r35,overall_bettor_this_leg(fira),[fakta(triple(fira,rdf_type,player)),fakta(triple(fira,placed_card,kartu_f1)),bukti(r20,current_leg_finish_card(kartu_f1),[fakta(triple(kartu_f1,rdf_type,finish_card)),fakta(triple(kartu_f1,placed_in_leg,leg_sekarang))])])"
+      },
+      {
+        "individu": "fira",
+        "kelas": "can_place_finish_card",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Fira tidak boleh menaruh finish card lagi di leg yang sama.",
+        "bukti_prolog": "[gagal(r35,\\+(overall_bettor_this_leg(fira)))]"
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "jenis": "cq",
+    "pertanyaan": "Di akhir permainan, uang Ani 18 EP, Budi 18 EP, dan Cici 15 EP. Apakah Cici menang?",
+    "jawaban_rag": "Tidak, Cici tidak menang karena jumlah EPnya (15 EP) lebih rendah dibandingkan Ani dan Budi yang masing-masing memiliki 18 EP, sehingga mereka adalah pemenang.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG yang menyatakan Cici bukan pemenang permainan.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG yang menyatakan Cici bukan pemenang permainan."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "ani",
+        "kelas": "game_winner",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Ani (bersama Budi) adalah pemenang permainan.",
+        "bukti_prolog": "bukti(r31,game_winner(ani),[fakta(triple(ani,rdf_type,player)),fakta(triple(ani,money,18)),tidak(','(player(A),','(\\=(A,ani),','(triple(A,money,B),>(B,18)))))])"
+      },
+      {
+        "individu": "cici",
+        "kelas": "game_winner",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Cici bukan pemenang permainan.",
+        "bukti_prolog": "[gagal(r31,\\+(','(player(A),','(\\=(A,cici),','(triple(A,money,B),>(B,15))))))]"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "jenis": "cq",
+    "pertanyaan": "Di tempat taruhan overall winner, finish card ditaruh berurutan oleh Ani (hijau), Budi (biru), Cici (hijau), lalu Dodi (hijau). Unta hijau memenangkan balapan. Berapa EP yang diterima atau dibayar masing-masing pemain dari taruhan ini?",
+    "jawaban_rag": "Ani menerima 8 EP sebagai pemilik kartu pertama, Budi menerima 5 EP sebagai kartu kedua, Cici menerima 3 EP sebagai kartu ketiga, dan Dodi menerima 2 EP sebagai kartu keempat. Tidak ada yang terkena denda karena semua kartu menunjuk unta hijau yang memenangkan balapan.",
+    "benar_rag": false,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(kartu_cici, payout_5_card), classify(kartu_dodi, payout_3_card), classify(kartu_budi, penalty_card) | JAWABAN RAG bertentangan dengan hasil PROLOG karena menyatakan Budi menerima 5 EP padahal seharusnya terkena denda 1 EP, serta menyatakan Cici dan Dodi menerima jumlah EP yang salah. Selain itu, RAG menyatakan tidak ada denda padahal PROLOG menunjukkan kartu Budi terkena penalti.",
+    "konflik_pola": [
+      {
+        "kueri": "classify(kartu_cici, payout_5_card)",
+        "hasil_prolog": true,
+        "makna": "Kartu Cici mendapat bayaran 5 EP (bukan 3 EP).",
+        "pola_terdeteksi": "cici menerima 3 ep"
+      },
+      {
+        "kueri": "classify(kartu_dodi, payout_3_card)",
+        "hasil_prolog": true,
+        "makna": "Kartu Dodi mendapat bayaran 3 EP (bukan 2 EP).",
+        "pola_terdeteksi": "dodi menerima 2 ep"
+      },
+      {
+        "kueri": "classify(kartu_budi, penalty_card)",
+        "hasil_prolog": true,
+        "makna": "Kartu Budi terkena penalti denda 1 EP.",
+        "pola_terdeteksi": "budi menerima 5 ep"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": true,
+      "kueri_konflik": [
+        "Budi menerima 5 EP (seharusnya denda 1 EP)",
+        "Cici menerima 3 EP (seharusnya 5 EP)",
+        "Dodi menerima 2 EP (seharusnya 3 EP)",
+        "Tidak ada denda (seharusnya ada denda untuk Budi)"
+      ],
+      "alasan": "JAWABAN RAG bertentangan dengan hasil PROLOG karena menyatakan Budi menerima 5 EP padahal seharusnya terkena denda 1 EP, serta menyatakan Cici dan Dodi menerima jumlah EP yang salah. Selain itu, RAG menyatakan tidak ada denda padahal PROLOG menunjukkan kartu Budi terkena penalti."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "kartu_ani",
+        "kelas": "payout_8_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Ani mendapat bayaran 8 EP.",
+        "bukti_prolog": "bukti(r28,payout_8_card(kartu_ani),[bukti(r28,payout_value(kartu_ani,8),[bukti(r27,correct_guess_card(kartu_ani),[fakta(triple(kartu_ani,rdf_type,finish_card)),fakta(triple(kartu_ani,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_ani,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_ani,placed_on,slot_w)),fakta(triple(kartu_ani,placement_order,1)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,1)))),[])),fakta(length([],0)),fakta(is(1,+(0,1))),bukti(r28,payout_for_rank(1,8),[fakta(=<(1,4)),fakta(bayaran_akhir(1,8))])])])"
+      },
+      {
+        "individu": "kartu_cici",
+        "kelas": "payout_5_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Cici mendapat bayaran 5 EP (bukan 3 EP).",
+        "bukti_prolog": "bukti(r28,payout_5_card(kartu_cici),[bukti(r28,payout_value(kartu_cici,5),[bukti(r27,correct_guess_card(kartu_cici),[fakta(triple(kartu_cici,rdf_type,finish_card)),fakta(triple(kartu_cici,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_cici,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_cici,placed_on,slot_w)),fakta(triple(kartu_cici,placement_order,3)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,3)))),[kartu_ani])),fakta(length([kartu_ani],1)),fakta(is(2,+(1,1))),bukti(r28,payout_for_rank(2,5),[fakta(=<(2,4)),fakta(bayaran_akhir(2,5))])])])"
+      },
+      {
+        "individu": "kartu_dodi",
+        "kelas": "payout_3_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Dodi mendapat bayaran 3 EP (bukan 2 EP).",
+        "bukti_prolog": "bukti(r28,payout_3_card(kartu_dodi),[bukti(r28,payout_value(kartu_dodi,3),[bukti(r27,correct_guess_card(kartu_dodi),[fakta(triple(kartu_dodi,rdf_type,finish_card)),fakta(triple(kartu_dodi,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_dodi,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_dodi,placed_on,slot_w)),fakta(triple(kartu_dodi,placement_order,4)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,4)))),[kartu_ani,kartu_cici])),fakta(length([kartu_ani,kartu_cici],2)),fakta(is(3,+(2,1))),bukti(r28,payout_for_rank(3,3),[fakta(=<(3,4)),fakta(bayaran_akhir(3,3))])])])"
+      },
+      {
+        "individu": "kartu_budi",
+        "kelas": "penalty_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Budi terkena penalti denda 1 EP.",
+        "bukti_prolog": "bukti(r29,penalty_card(kartu_budi),[fakta(triple(kartu_budi,rdf_type,finish_card)),fakta(triple(kartu_budi,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_budi,guesses,biru_cq10)),fakta(triple(game_cq10,rdf_type,game)),fakta(triple(game_cq10,has_winner,hijau_cq10)),fakta(\\=(biru_cq10,hijau_cq10))])"
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "jenis": "cq",
+    "pertanyaan": "Unta merah yang sendirian berhenti di petak 7 yang berisi spectator tile sisi cheering milik Dina. Petak 8 berisi unta biru. Di mana unta merah berakhir?",
+    "jawaban_rag": "Unta merah berakhir di petak 8, naik ke atas unta biru karena berhenti di petak yang telah ditempati oleh unta biru.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa unta merah berakhir di atas unta biru di petak 8.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 yang menyatakan bahwa unta merah berakhir di atas unta biru di petak 8."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "s8_cq11",
+        "kelas": "space_after_cheering_tile",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Petak tujuan setelah cheering tile adalah petak 8.",
+        "bukti_prolog": "bukti(r17,space_after_cheering_tile(s8_cq11),[fakta(triple(s8_cq11,rdf_type,space)),bukti(r17,prev_space(s8_cq11,s7_cq11),[fakta(triple(s7_cq11,next_space,s8_cq11))]),fakta(triple(s7_cq11,has_tile,tile_cq11)),fakta(triple(tile_cq11,rdf_type,tile_cheering))])"
+      },
+      {
+        "individu": "merah_cq11",
+        "kelas": "cheering_pushed_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta merah didorong maju 1 petak oleh cheering tile.",
+        "bukti_prolog": "bukti(r17,cheering_pushed_camel(merah_cq11),[bukti(r4,stops_on(merah_cq11,s7_cq11),[fakta(triple(merah_cq11,landed_on,s7_cq11))]),fakta(triple(s7_cq11,has_tile,tile_cq11)),fakta(triple(tile_cq11,rdf_type,tile_cheering))])"
+      },
+      {
+        "individu": "merah_cq11",
+        "kelas": "stacked_on_top",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta merah berakhir di atas unta biru di petak 8.",
+        "bukti_prolog": "bukti(r17,stacked_on_top(merah_cq11),[bukti(r17,cheering_pushed_camel(merah_cq11),[bukti(r4,stops_on(merah_cq11,s7_cq11),[fakta(triple(merah_cq11,landed_on,s7_cq11))]),fakta(triple(s7_cq11,has_tile,tile_cq11)),fakta(triple(tile_cq11,rdf_type,tile_cheering))]),bukti(r17,pushed_to(merah_cq11,s8_cq11),[tidak(crazy_camel(merah_cq11)),bukti(r17,cheering_pushed_camel(merah_cq11),[bukti(r4,stops_on(merah_cq11,s7_cq11),[fakta(triple(merah_cq11,landed_on,s7_cq11))]),fakta(triple(s7_cq11,has_tile,tile_cq11)),fakta(triple(tile_cq11,rdf_type,tile_cheering))]),bukti(r4,stops_on(merah_cq11,s7_cq11),[fakta(triple(merah_cq11,landed_on,s7_cq11))]),fakta(triple(s7_cq11,has_tile,tile_cq11)),fakta(triple(tile_cq11,rdf_type,tile_cheering)),fakta(triple(s7_cq11,next_space,s8_cq11))]),bukti(r5,occupied_by_other(s8_cq11,merah_cq11),[bukti(r12,located_on(biru_cq11,s8_cq11),[fakta(triple(biru_cq11,racing_on,s8_cq11))]),fakta(\\=(biru_cq11,merah_cq11)),tidak(moving_camel(biru_cq11))])])"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "jenis": "parafrase",
+    "pertanyaan": "Racing die kuning keluar dengan angka 2. Unta kuning yang sendirian di petak 4 berhenti di petak 6, tempat spectator tile booing milik Gina, sedangkan petak 5 ditempati unta biru. Apa akibatnya bagi Gina dan unta kuning?",
+    "jawaban_rag": "Gina menerima 1 EP dari bank karena unta kuning berhenti di petak dengan spectator tile booing, namun tidak ada tambahan EP karena unta kuning hanya satu dan tidak membentuk tumpukan minimal 3 unta. Unta kuning berhenti di petak 6 dan tidak naik ke atas unta biru karena tidak berada di petak yang sama dan tidak memenuhi kondisi untuk naik ke atas sesuai aturan R7.",
+    "benar_rag": false,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(kuning_cq1, booing_pushed_camel), classify(kuning_cq1, stacked_below) | Hasil PROLOG menyatakan Gina menerima 1 EP dari spectator tile, bukan dari bank, dan bahwa unta kuning ditaruh di bawah unta biru di petak 5. JAWABAN RAG menyebut Gina menerima EP dari bank dan menyatakan tidak ada tambahan EP karena tidak ada tumpukan minimal 3 unta, yang bertentangan dengan hasil PROLOG yang menyatakan Gina menerima EP dari spectator tile dan unta kuning ditaruh di bawah unta biru.",
+    "konflik_pola": [
+      {
+        "kueri": "classify(kuning_cq1, booing_pushed_camel)",
+        "hasil_prolog": true,
+        "makna": "Unta kuning didorong mundur ke petak 5 oleh efek booing.",
+        "pola_terdeteksi": "berhenti di petak 6 dan tidak"
+      },
+      {
+        "kueri": "classify(kuning_cq1, stacked_below)",
+        "hasil_prolog": true,
+        "makna": "Unta kuning ditaruh di bawah unta biru di petak 5.",
+        "pola_terdeteksi": "naik ke atas unta biru"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": true,
+      "kueri_konflik": [
+        "Gina menerima 1 EP dari bank",
+        "unta kuning tidak naik ke atas unta biru"
+      ],
+      "alasan": "Hasil PROLOG menyatakan Gina menerima 1 EP dari spectator tile, bukan dari bank, dan bahwa unta kuning ditaruh di bawah unta biru di petak 5. JAWABAN RAG menyebut Gina menerima EP dari bank dan menyatakan tidak ada tambahan EP karena tidak ada tumpukan minimal 3 unta, yang bertentangan dengan hasil PROLOG yang menyatakan Gina menerima EP dari spectator tile dan unta kuning ditaruh di bawah unta biru."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "s5",
+        "kelas": "space_before_booing_tile",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Petak 5 (s5) adalah petak sebelum tile booing di petak 6.",
+        "bukti_prolog": "bukti(r18,space_before_booing_tile(s5),[fakta(triple(s5,rdf_type,space)),fakta(triple(s5,next_space,s6)),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))])"
+      },
+      {
+        "individu": "gina",
+        "kelas": "tile_reward_receiver",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Gina menerima 1 EP dari spectator tile.",
+        "bukti_prolog": "bukti(r16,tile_reward_receiver(gina),[fakta(triple(gina,rdf_type,player)),fakta(triple(tile_gina,owned_by,gina)),bukti(r18,spectator_tile(tile_gina),[fakta(triple(tile_gina,rdf_type,tile_booing))]),fakta(triple(s6,has_tile,tile_gina)),bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])])])"
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "booing_pushed_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta kuning didorong mundur ke petak 5 oleh efek booing.",
+        "bukti_prolog": "bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))])"
+      },
+      {
+        "individu": "kuning_cq1",
+        "kelas": "stacked_below",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta kuning ditaruh di bawah unta biru di petak 5.",
+        "bukti_prolog": "bukti(r18,stacked_below(kuning_cq1),[bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))]),bukti(r18,pushed_to(kuning_cq1,s5),[tidak(crazy_camel(kuning_cq1)),bukti(r18,booing_pushed_camel(kuning_cq1),[bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing))]),bukti(r4,stops_on(kuning_cq1,s6),[bukti(r4,die_moved_camel(kuning_cq1),[fakta(triple(kuning_cq1,rdf_type,racing_camel)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(die_cq1,die_value,2))]),fakta(triple(kuning_cq1,rdf_type,racing_camel)),bukti(r12,located_on(kuning_cq1,s4),[fakta(triple(kuning_cq1,racing_on,s4))]),fakta(triple(die_cq1,rdf_type,racing_die)),fakta(triple(die_cq1,for_color,kuning)),fakta(triple(kuning_cq1,has_color,kuning)),fakta(triple(die_cq1,die_value,2)),bukti(r4,steps_forward(s4,2,s6),[fakta(>(2,0)),fakta(triple(s4,next_space,s5)),fakta(is(1,-(2,1))),bukti(r4,steps_forward(s5,1,s6),[fakta(>(1,0)),fakta(triple(s5,next_space,s6)),fakta(is(0,-(1,1))),bukti(r4,steps_forward(s6,0,s6),[])])])]),fakta(triple(s6,has_tile,tile_gina)),fakta(triple(tile_gina,rdf_type,tile_booing)),bukti(r17,prev_space(s6,s5),[fakta(triple(s5,next_space,s6))])]),bukti(r5,occupied_by_other(s5,kuning_cq1),[bukti(r12,located_on(biru_cq1,s5),[fakta(triple(biru_cq1,racing_on,s5))]),fakta(\\=(biru_cq1,kuning_cq1)),tidak(moving_camel(biru_cq1))])])"
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "jenis": "parafrase",
+    "pertanyaan": "Grey die menunjukkan angka hitam 3, tetapi satu-satunya crazy camel yang membawa racing camel adalah crazy camel putih, dengan unta merah di atasnya dan unta kuning di atas unta merah. Crazy camel mana yang berjalan, dan racing camel mana yang ikut terbawa?",
+    "jawaban_rag": "Crazy camel putih yang berjalan, dan racing camel dengan unta merah dan unta kuning ikut terbawa.",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "Jawaban RAG sejalan dengan hasil PROLOG M1 tentang crazy camel putih yang bergerak dan unta merah serta unta kuning yang ikut terbawa.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "Jawaban RAG sejalan dengan hasil PROLOG M1 tentang crazy camel putih yang bergerak dan unta merah serta unta kuning yang ikut terbawa."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "putih_cq2",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Crazy camel putih bergerak karena satu-satunya pembawa racing camel.",
+        "bukti_prolog": "bukti(r10,moving_crazy_camel(putih_cq2),[fakta(triple(die_cq2,rdf_type,grey_die)),fakta(triple(die_cq2,die_value,3)),bukti(r10,sole_carrier(putih_cq2),[fakta(triple(putih_cq2,rdf_type,crazy_camel)),bukti(r6,carries(putih_cq2,merah_cq2),[bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),fakta(triple(merah_cq2,rdf_type,racing_camel)),fakta(semua(A,','(crazy_camel(A),','(carries(A,B),racing_camel(B))),[putih_cq2,putih_cq2])),fakta(sort([putih_cq2,putih_cq2],[putih_cq2])),fakta(length([putih_cq2],1))])])"
+      },
+      {
+        "individu": "hitam_cq2",
+        "kelas": "moving_crazy_camel",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Crazy camel hitam tidak bergerak.",
+        "bukti_prolog": "[gagal(r8,\\+(sole_carrier(_))),gagal(r10,sole_carrier(hitam_cq2)),gagal(r11,\\+(sole_carrier(_)))]"
+      },
+      {
+        "individu": "kuning_cq2",
+        "kelas": "moving_camel",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Unta merah dan unta kuning ikut bergerak terbawa crazy camel putih.",
+        "bukti_prolog": "bukti(r6,moving_camel(kuning_cq2),[bukti(r5,on_top_of(kuning_cq2,putih_cq2),[bukti(r13,directly_on(kuning_cq2,merah_cq2),[fakta(triple(kuning_cq2,racing_directly_on,merah_cq2))]),bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),bukti(r9,die_moved_camel(putih_cq2),[bukti(r10,moving_crazy_camel(putih_cq2),[fakta(triple(die_cq2,rdf_type,grey_die)),fakta(triple(die_cq2,die_value,3)),bukti(r10,sole_carrier(putih_cq2),[fakta(triple(putih_cq2,rdf_type,crazy_camel)),bukti(r6,carries(putih_cq2,merah_cq2),[bukti(r5,on_top_of(merah_cq2,putih_cq2),[bukti(r5,directly_on(merah_cq2,putih_cq2),[fakta(triple(merah_cq2,directly_on,putih_cq2))])])]),fakta(triple(merah_cq2,rdf_type,racing_camel)),fakta(semua(A,','(crazy_camel(A),','(carries(A,B),racing_camel(B))),[putih_cq2,putih_cq2])),fakta(sort([putih_cq2,putih_cq2],[putih_cq2])),fakta(length([putih_cq2],1))])])])])"
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "jenis": "parafrase",
+    "pertanyaan": "Uang Ade tinggal 1 EP. Pada leg scoring, dua tiket taruhannya untuk unta yang finis keempat terkena penalti. Uang Ade sekarang menjadi berapa?",
+    "jawaban_rag": "Uang Ade sekarang menjadi 0 EP karena tidak mampu membayar penalti yang melebihi jumlah uangnya, sesuai aturan R32.",
+    "benar_rag": true,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "RAG menyatakan uang Ade menjadi -1 EP, sedangkan PROLOG menyatakan uang Ade menjadi 0 EP karena diklasifikasikan sebagai broke player. Ada perbedaan dalam hasil akhir yang bertentangan dengan kebenaran simbolik PROLOG.",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": true,
+      "kueri_konflik": [
+        "penalti total dihitung sebagai -2 EP, menghasilkan uang Ade menjadi -1 EP, tetapi PROLOG menyatakan uang Ade menjadi 0 EP karena menjadi broke player"
+      ],
+      "alasan": "RAG menyatakan uang Ade menjadi -1 EP, sedangkan PROLOG menyatakan uang Ade menjadi 0 EP karena diklasifikasikan sebagai broke player. Ada perbedaan dalam hasil akhir yang bertentangan dengan kebenaran simbolik PROLOG."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "ade",
+        "kelas": "broke_player",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Ade menjadi broke player dengan uang 0 EP.",
+        "bukti_prolog": "bukti(r32,broke_player(ade),[fakta(triple(ade,rdf_type,player)),fakta(triple(ade,money,1)),bukti(r25,leg_earning(ade,-2),[fakta(triple(ade,rdf_type,player)),fakta(semua(A,','(triple(ade,holds_ticket,B),ticket_earning(B,A)),[-1,-1])),fakta(sum_list([-1,-1],-2)),bukti(r34,conviction_bonus(ade,0),[fakta(triple(ade,rdf_type,player)),tidak(conviction_player(ade))]),fakta(is(-2,+(-2,0)))]),fakta(=<(+(1,-2),0))])"
+      },
+      {
+        "individu": "ade",
+        "kelas": "profitable_leg_player",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Perolehan leg Ade tidak positif.",
+        "bukti_prolog": "[gagal(r25,>(-2,0))]"
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "jenis": "parafrase",
+    "pertanyaan": "Kalau di akhir game Ani dan Budi sama-sama memegang 18 EP sedangkan Cici memegang 15 EP, siapa pemenangnya?",
+    "jawaban_rag": "Ani dan Budi adalah pemenangnya karena mereka memiliki jumlah EP terbanyak (18 EP) yang lebih tinggi dibandingkan Cici (15 EP).",
+    "benar_rag": true,
+    "status_verifikasi": "konsisten",
+    "bertentangan": false,
+    "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 karena keduanya menyatakan bahwa Ani dan Budi adalah pemenang karena memiliki jumlah EP terbanyak (18 EP) dibanding Cici (15 EP).",
+    "konflik_pola": [],
+    "konflik_llm": {
+      "bertentangan": false,
+      "kueri_konflik": [],
+      "alasan": "JAWABAN RAG sejalan dengan hasil PROLOG M1 karena keduanya menyatakan bahwa Ani dan Budi adalah pemenang karena memiliki jumlah EP terbanyak (18 EP) dibanding Cici (15 EP)."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "ani",
+        "kelas": "game_winner",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Ani (bersama Budi) adalah pemenang permainan.",
+        "bukti_prolog": "bukti(r31,game_winner(ani),[fakta(triple(ani,rdf_type,player)),fakta(triple(ani,money,18)),tidak(','(player(A),','(\\=(A,ani),','(triple(A,money,B),>(B,18)))))])"
+      },
+      {
+        "individu": "cici",
+        "kelas": "game_winner",
+        "hasil_prolog": false,
+        "harapan": false,
+        "makna": "Cici bukan pemenang permainan.",
+        "bukti_prolog": "[gagal(r31,\\+(','(player(A),','(\\=(A,cici),','(triple(A,money,B),>(B,15))))))]"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "jenis": "parafrase",
+    "pertanyaan": "Unta hijau menjadi juara balapan. Di slot overall winner, kartu pertama milik Ani menebak hijau, kartu kedua milik Budi menebak biru, lalu kartu Cici dan Dodi sama-sama menebak hijau. Berapa EP yang diterima atau dibayar setiap pemain?",
+    "jawaban_rag": "Ani menerima 8 EP karena kartu pertamanya menebak unta hijau yang juara. Budi membayar 1 EP karena kartu kedua menebak unta biru bukan juara. Cici menerima 3 EP karena kartu ketiganya menebak unta hijau juara. Dodi menerima 2 EP karena kartu keempatnya menebak unta hijau juara.",
+    "benar_rag": false,
+    "status_verifikasi": "bertentangan",
+    "bertentangan": true,
+    "alasan": "Pola kontradiksi terdeteksi pada: classify(kartu_cici, payout_5_card), classify(kartu_dodi, payout_3_card) | JAWABAN RAG menyatakan Cici dan Dodi menerima 3 EP dan 2 EP, padahal hasil PROLOG menunjukkan Cici mendapat 5 EP dan Dodi 3 EP. Selain itu, RAG menyatakan Budi membayar 1 EP, padahal dalam PROLOG Budi hanya terkena denda 1 EP, bukan membayar. Ada ketidaksesuaian dalam jumlah EP dan interpretasi denda.",
+    "konflik_pola": [
+      {
+        "kueri": "classify(kartu_cici, payout_5_card)",
+        "hasil_prolog": true,
+        "makna": "Kartu Cici mendapat bayaran 5 EP (bukan 3 EP).",
+        "pola_terdeteksi": "cici menerima 3 ep"
+      },
+      {
+        "kueri": "classify(kartu_dodi, payout_3_card)",
+        "hasil_prolog": true,
+        "makna": "Kartu Dodi mendapat bayaran 3 EP (bukan 2 EP).",
+        "pola_terdeteksi": "dodi menerima 2 ep"
+      }
+    ],
+    "konflik_llm": {
+      "bertentangan": true,
+      "kueri_konflik": [
+        "Cici mendapat 3 EP (seharusnya 5 EP)",
+        "Dodi mendapat 2 EP (seharusnya 3 EP)",
+        "Budi terkena denda 1 EP (RAG menyatakan Budi membayar 1 EP, yang konsisten, tapi RAG menyebut 'membayar' bukan 'terkena denda')",
+        "RAG menyatakan Cici menerima 3 EP, padahal PROLOG menyatakan 5 EP"
+      ],
+      "alasan": "JAWABAN RAG menyatakan Cici dan Dodi menerima 3 EP dan 2 EP, padahal hasil PROLOG menunjukkan Cici mendapat 5 EP dan Dodi 3 EP. Selain itu, RAG menyatakan Budi membayar 1 EP, padahal dalam PROLOG Budi hanya terkena denda 1 EP, bukan membayar. Ada ketidaksesuaian dalam jumlah EP dan interpretasi denda."
+    },
+    "hasil_prolog": [
+      {
+        "individu": "kartu_ani",
+        "kelas": "payout_8_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Ani mendapat bayaran 8 EP.",
+        "bukti_prolog": "bukti(r28,payout_8_card(kartu_ani),[bukti(r28,payout_value(kartu_ani,8),[bukti(r27,correct_guess_card(kartu_ani),[fakta(triple(kartu_ani,rdf_type,finish_card)),fakta(triple(kartu_ani,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_ani,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_ani,placed_on,slot_w)),fakta(triple(kartu_ani,placement_order,1)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,1)))),[])),fakta(length([],0)),fakta(is(1,+(0,1))),bukti(r28,payout_for_rank(1,8),[fakta(=<(1,4)),fakta(bayaran_akhir(1,8))])])])"
+      },
+      {
+        "individu": "kartu_cici",
+        "kelas": "payout_5_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Cici mendapat bayaran 5 EP (bukan 3 EP).",
+        "bukti_prolog": "bukti(r28,payout_5_card(kartu_cici),[bukti(r28,payout_value(kartu_cici,5),[bukti(r27,correct_guess_card(kartu_cici),[fakta(triple(kartu_cici,rdf_type,finish_card)),fakta(triple(kartu_cici,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_cici,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_cici,placed_on,slot_w)),fakta(triple(kartu_cici,placement_order,3)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,3)))),[kartu_ani])),fakta(length([kartu_ani],1)),fakta(is(2,+(1,1))),bukti(r28,payout_for_rank(2,5),[fakta(=<(2,4)),fakta(bayaran_akhir(2,5))])])])"
+      },
+      {
+        "individu": "kartu_dodi",
+        "kelas": "payout_3_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Dodi mendapat bayaran 3 EP (bukan 2 EP).",
+        "bukti_prolog": "bukti(r28,payout_3_card(kartu_dodi),[bukti(r28,payout_value(kartu_dodi,3),[bukti(r27,correct_guess_card(kartu_dodi),[fakta(triple(kartu_dodi,rdf_type,finish_card)),fakta(triple(kartu_dodi,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_dodi,guesses,hijau_cq10)),bukti(r26,is_winner_of(hijau_cq10,game_cq10),[fakta(triple(game_cq10,has_winner,hijau_cq10))])]),fakta(triple(kartu_dodi,placed_on,slot_w)),fakta(triple(kartu_dodi,placement_order,4)),fakta(semua(A,','(correct_guess_card(A),','(triple(A,placed_on,slot_w),','(triple(A,placement_order,B),<(B,4)))),[kartu_ani,kartu_cici])),fakta(length([kartu_ani,kartu_cici],2)),fakta(is(3,+(2,1))),bukti(r28,payout_for_rank(3,3),[fakta(=<(3,4)),fakta(bayaran_akhir(3,3))])])])"
+      },
+      {
+        "individu": "kartu_budi",
+        "kelas": "penalty_card",
+        "hasil_prolog": true,
+        "harapan": true,
+        "makna": "Kartu Budi terkena penalti denda 1 EP.",
+        "bukti_prolog": "bukti(r29,penalty_card(kartu_budi),[fakta(triple(kartu_budi,rdf_type,finish_card)),fakta(triple(kartu_budi,placed_on,slot_w)),fakta(triple(slot_w,rdf_type,overall_winner_space)),fakta(triple(kartu_budi,guesses,biru_cq10)),fakta(triple(game_cq10,rdf_type,game)),fakta(triple(game_cq10,has_winner,hijau_cq10)),fakta(\\=(biru_cq10,hijau_cq10))])"
+      }
+    ]
+  }
+]
