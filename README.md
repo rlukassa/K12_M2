@@ -17,11 +17,11 @@ ollama serve
 
 Biarkan, lalu buka terminal baru dan jalankan
 ```bash
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ollama pull nomic-embed-text
 ```
 
-`qwen3:4b` membutuhkan RAM sekitar 4 sampai 6 GB. Model lain boleh dipakai selama masih keluarga Qwen dengan ukuran maksimal 8B parameter, misalnya `qwen3:8b`. Ganti `MODEL_LLM` di `src/config.py` jika memakai model lain.
+`qwen3:4b-instruct-2507-q4_K_M` membutuhkan RAM sekitar 4 sampai 6 GB. Model lain boleh dipakai selama masih keluarga Qwen dengan ukuran maksimal 8B parameter, misalnya `qwen3:8b`. Ganti `MODEL_LLM` di `src/config.py` jika memakai model lain.
 
 `nomic-embed-text` hanya contoh model embedding. Model embedding dan metode retrieval bebas dipilih.
 
@@ -106,6 +106,14 @@ Opsi `--kecualikan` membuang chunk yang disebutkan sebelum `ambil_chunk` dipangg
 
 `evaluasi.py` menjalankan seluruh pertanyaan di `eval/pertanyaan.json` dengan dan tanpa retrieval, lalu menyimpan hasilnya ke `eval/hasil_evaluasi.json`. Kolom `benar_rag`, `benar_tanpa_retrieval`, dan `kategori_kesalahan` diisi secara manual oleh kelompok. Nilai yang sudah diisi tetap dipertahankan ketika `evaluasi.py` dijalankan ulang.
 
+### Antarmuka percakapan (bonus)
+
+```bash
+python src/antarmuka.py
+```
+
+Buka `http://localhost:8000` di browser. Halaman ini memakai sistem RAG yang sama dengan `ask.py` dan menampilkan jawaban, langkah penalaran, serta sumber. Klik sumber untuk membuka isi chunk. Gunakan `--port` untuk mengganti port, misalnya `python src/antarmuka.py --port 8080`. Tekan Ctrl+C untuk menghentikan server.
+
 ## Pengumpulan
 
 Setelah seluruh komponen selesai, buat final release dengan tag versi final sebelum batas waktu pengumpulan.
@@ -131,6 +139,6 @@ Isi bagian ini setelah melakukan clone.
 | --- | --- |
 | Nomor kelompok | 12 |
 | Anggota | Aliya Husna Fayyaza (13523062)<br>Muhamad Nazih Najmudin (13523144)<br>Lukas Raja Agripa (13523158) |
-| Model Qwen | `qwen3:4b` melalui Ollama, temperature 0 |
+| Model Qwen | `qwen3:4b-instruct-2507-q4_K_M` (Qwen3 4B Instruct 2507, kuantisasi Q4_K_M) melalui Ollama, temperature 0. Varian instruct dipakai karena `qwen3:4b` versi saat ini tetap menghasilkan proses berpikir meskipun mode thinking dimatikan |
 | Model embedding | `nomic-embed-text` melalui Ollama |
 | Tautan video | |
