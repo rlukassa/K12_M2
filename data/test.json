@@ -1,0 +1,501 @@
+[
+  {
+    "id": "T01",
+    "kategori": "umum",
+    "aturan_terkait": ["r10"],
+    "fakta": [
+      ["putih_t01", "rdf_type", "crazy_camel"],
+      ["biru_t01", "rdf_type", "racing_camel"],
+      ["biru_t01", "directly_on", "putih_t01"]
+    ],
+    "kueri": {"individu": "putih_t01", "kelas": "carrying_crazy_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T02",
+    "kategori": "umum",
+    "aturan_terkait": ["r27"],
+    "fakta": [
+      ["kartu_t02", "rdf_type", "finish_card"],
+      ["kartu_t02", "placed_on", "slot_t02"],
+      ["kartu_t02", "guesses", "ungu_t02"],
+      ["slot_t02", "rdf_type", "overall_winner_space"],
+      ["ungu_t02", "rdf_type", "racing_camel"],
+      ["game_t02", "rdf_type", "game"],
+      ["game_t02", "has_winner", "ungu_t02"]
+    ],
+    "kueri": {"individu": "kartu_t02", "kelas": "correct_guess_card"},
+    "harapan": true
+  },
+  {
+    "id": "T03",
+    "kategori": "umum",
+    "aturan_terkait": ["r16"],
+    "fakta": [
+      ["s1_t03", "rdf_type", "space"],
+      ["s1_t03", "next_space", "s2_t03"],
+      ["s2_t03", "rdf_type", "space"],
+      ["lina", "rdf_type", "player"],
+      ["tile_t03", "rdf_type", "tile_cheering"],
+      ["tile_t03", "owned_by", "lina"],
+      ["s2_t03", "has_tile", "tile_t03"],
+      ["biru_t03", "rdf_type", "racing_camel"],
+      ["biru_t03", "landed_on", "s1_t03"]
+    ],
+    "kueri": {"individu": "lina", "kelas": "tile_reward_receiver"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r16"]
+  },
+  {
+    "id": "T04",
+    "kategori": "batas",
+    "aturan_terkait": ["r23"],
+    "fakta": [
+      ["merah_t04", "rdf_type", "racing_camel"],
+      ["merah_t04", "leg_rank", "3"],
+      ["tiket_t04", "rdf_type", "betting_ticket"],
+      ["tiket_t04", "for_camel", "merah_t04"]
+    ],
+    "kueri": {"individu": "tiket_t04", "kelas": "low_rank_ticket"},
+    "harapan": true
+  },
+  {
+    "id": "T05",
+    "kategori": "batas",
+    "aturan_terkait": ["r23"],
+    "fakta": [
+      ["merah_t05", "rdf_type", "racing_camel"],
+      ["merah_t05", "leg_rank", "2"],
+      ["tiket_t05", "rdf_type", "betting_ticket"],
+      ["tiket_t05", "for_camel", "merah_t05"]
+    ],
+    "kueri": {"individu": "tiket_t05", "kelas": "low_rank_ticket"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r23"]
+  },
+  {
+    "id": "T06",
+    "kategori": "batas",
+    "aturan_terkait": ["r23", "r25", "r32"],
+    "fakta": [
+      ["rani", "rdf_type", "player"],
+      ["rani", "money", "2"],
+      ["rani", "holds_ticket", "tiket_t06a"],
+      ["rani", "holds_ticket", "tiket_t06b"],
+      ["ungu_t06", "rdf_type", "racing_camel"],
+      ["ungu_t06", "leg_rank", "5"],
+      ["tiket_t06a", "rdf_type", "betting_ticket"],
+      ["tiket_t06a", "for_camel", "ungu_t06"],
+      ["tiket_t06b", "rdf_type", "betting_ticket"],
+      ["tiket_t06b", "for_camel", "ungu_t06"]
+    ],
+    "kueri": {"individu": "rani", "kelas": "broke_player"},
+    "harapan": true
+  },
+  {
+    "id": "T07",
+    "kategori": "batas",
+    "aturan_terkait": ["r16", "r33"],
+    "fakta": [
+      ["sari", "rdf_type", "player"],
+      ["tile_t07", "rdf_type", "tile_booing"],
+      ["tile_t07", "owned_by", "sari"],
+      ["s_t07", "rdf_type", "space"],
+      ["s_t07", "has_tile", "tile_t07"],
+      ["unit_t07", "rdf_type", "camel_unit"],
+      ["unit_t07", "has_member", "biru_t07"],
+      ["unit_t07", "has_member", "kuning_t07"],
+      ["unit_t07", "located_on", "s_t07"],
+      ["biru_t07", "rdf_type", "racing_camel"],
+      ["kuning_t07", "rdf_type", "racing_camel"]
+    ],
+    "kueri": {"individu": "sari", "kelas": "bonus_tile_owner"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r33"]
+  },
+  {
+    "id": "T08",
+    "kategori": "batas",
+    "aturan_terkait": ["r27", "r28"],
+    "fakta": [
+      ["slot_t08", "rdf_type", "overall_winner_space"],
+      ["hijau_t08", "rdf_type", "racing_camel"],
+      ["game_t08", "rdf_type", "game"],
+      ["game_t08", "has_winner", "hijau_t08"],
+      ["kartu1_t08", "rdf_type", "finish_card"],
+      ["kartu1_t08", "placed_on", "slot_t08"],
+      ["kartu1_t08", "guesses", "hijau_t08"],
+      ["kartu1_t08", "placement_order", "1"],
+      ["kartu2_t08", "rdf_type", "finish_card"],
+      ["kartu2_t08", "placed_on", "slot_t08"],
+      ["kartu2_t08", "guesses", "hijau_t08"],
+      ["kartu2_t08", "placement_order", "2"],
+      ["kartu3_t08", "rdf_type", "finish_card"],
+      ["kartu3_t08", "placed_on", "slot_t08"],
+      ["kartu3_t08", "guesses", "hijau_t08"],
+      ["kartu3_t08", "placement_order", "3"],
+      ["kartu4_t08", "rdf_type", "finish_card"],
+      ["kartu4_t08", "placed_on", "slot_t08"],
+      ["kartu4_t08", "guesses", "hijau_t08"],
+      ["kartu4_t08", "placement_order", "4"],
+      ["kartu5_t08", "rdf_type", "finish_card"],
+      ["kartu5_t08", "placed_on", "slot_t08"],
+      ["kartu5_t08", "guesses", "hijau_t08"],
+      ["kartu5_t08", "placement_order", "5"]
+    ],
+    "kueri": {"individu": "kartu5_t08", "kelas": "payout_1_card"},
+    "harapan": true
+  },
+  {
+    "id": "T09",
+    "kategori": "batas",
+    "aturan_terkait": ["r4", "r17"],
+    "fakta": [
+      ["s1_t09", "rdf_type", "space"],
+      ["s1_t09", "next_space", "s2_t09"],
+      ["s2_t09", "rdf_type", "space"],
+      ["s2_t09", "next_space", "s3_t09"],
+      ["s3_t09", "rdf_type", "space"],
+      ["s3_t09", "next_space", "s4_t09"],
+      ["s4_t09", "rdf_type", "space"],
+      ["merah_t09", "rdf_type", "racing_camel"],
+      ["merah_t09", "has_color", "merah"],
+      ["merah_t09", "racing_on", "s1_t09"],
+      ["tile_t09", "rdf_type", "tile_cheering"],
+      ["s4_t09", "has_tile", "tile_t09"],
+      ["die_t09", "rdf_type", "racing_die"],
+      ["die_t09", "for_color", "merah"],
+      ["die_t09", "die_value", "2"]
+    ],
+    "kueri": {"individu": "merah_t09", "kelas": "cheering_pushed_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r17"]
+  },
+  {
+    "id": "T10",
+    "kategori": "batas",
+    "aturan_terkait": ["r4", "r17"],
+    "fakta": [
+      ["s1_t10", "rdf_type", "space"],
+      ["s1_t10", "next_space", "s2_t10"],
+      ["s2_t10", "rdf_type", "space"],
+      ["s2_t10", "next_space", "s3_t10"],
+      ["s3_t10", "rdf_type", "space"],
+      ["s3_t10", "next_space", "s4_t10"],
+      ["s4_t10", "rdf_type", "space"],
+      ["merah_t10", "rdf_type", "racing_camel"],
+      ["merah_t10", "has_color", "merah"],
+      ["merah_t10", "racing_on", "s1_t10"],
+      ["tile_t10", "rdf_type", "tile_cheering"],
+      ["s4_t10", "has_tile", "tile_t10"],
+      ["die_t10", "rdf_type", "racing_die"],
+      ["die_t10", "for_color", "merah"],
+      ["die_t10", "die_value", "3"]
+    ],
+    "kueri": {"individu": "merah_t10", "kelas": "cheering_pushed_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T11",
+    "kategori": "pengecualian",
+    "aturan_terkait": ["r8", "r10"],
+    "fakta": [
+      ["putih_t11", "rdf_type", "crazy_camel"],
+      ["putih_t11", "has_color", "putih"],
+      ["hitam_t11", "rdf_type", "crazy_camel"],
+      ["hitam_t11", "has_color", "hitam"],
+      ["biru_t11", "rdf_type", "racing_camel"],
+      ["biru_t11", "directly_on", "putih_t11"],
+      ["merah_t11", "rdf_type", "racing_camel"],
+      ["merah_t11", "directly_on", "hitam_t11"],
+      ["die_t11", "rdf_type", "grey_die"],
+      ["die_t11", "for_color", "putih"],
+      ["die_t11", "die_value", "2"]
+    ],
+    "kueri": {"individu": "putih_t11", "kelas": "moving_crazy_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T12",
+    "kategori": "pengecualian",
+    "aturan_terkait": ["r8", "r10"],
+    "fakta": [
+      ["putih_t11", "rdf_type", "crazy_camel"],
+      ["putih_t11", "has_color", "putih"],
+      ["hitam_t11", "rdf_type", "crazy_camel"],
+      ["hitam_t11", "has_color", "hitam"],
+      ["biru_t11", "rdf_type", "racing_camel"],
+      ["biru_t11", "directly_on", "putih_t11"],
+      ["merah_t11", "rdf_type", "racing_camel"],
+      ["merah_t11", "directly_on", "hitam_t11"],
+      ["die_t11", "rdf_type", "grey_die"],
+      ["die_t11", "for_color", "putih"],
+      ["die_t11", "die_value", "2"]
+    ],
+    "kueri": {"individu": "hitam_t11", "kelas": "moving_crazy_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r8", "r10"]
+  },
+  {
+    "id": "T13",
+    "kategori": "pengecualian",
+    "aturan_terkait": ["r10", "r11"],
+    "fakta": [
+      ["putih_t13", "rdf_type", "crazy_camel"],
+      ["putih_t13", "has_color", "putih"],
+      ["hitam_t13", "rdf_type", "crazy_camel"],
+      ["hitam_t13", "has_color", "hitam"],
+      ["hitam_t13", "directly_on", "putih_t13"],
+      ["biru_t13", "rdf_type", "racing_camel"],
+      ["biru_t13", "directly_on", "hitam_t13"],
+      ["die_t13", "rdf_type", "grey_die"],
+      ["die_t13", "for_color", "putih"],
+      ["die_t13", "die_value", "1"]
+    ],
+    "kueri": {"individu": "hitam_t13", "kelas": "moving_crazy_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T14",
+    "kategori": "pengecualian",
+    "aturan_terkait": ["r12", "r15"],
+    "fakta": [
+      ["s1_t14", "rdf_type", "space"],
+      ["s1_t14", "next_space", "s2_t14"],
+      ["s2_t14", "rdf_type", "space"],
+      ["hitam_t14", "rdf_type", "crazy_camel"],
+      ["hitam_t14", "has_crossed_finish", "true"],
+      ["hijau_t14", "rdf_type", "racing_camel"],
+      ["hijau_t14", "directly_on", "hitam_t14"],
+      ["biru_t14", "rdf_type", "racing_camel"],
+      ["biru_t14", "racing_on", "s1_t14"],
+      ["ungu_t14", "rdf_type", "racing_camel"],
+      ["ungu_t14", "racing_on", "s2_t14"]
+    ],
+    "kueri": {"individu": "biru_t14", "kelas": "last_place_racing_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r15"]
+  },
+  {
+    "id": "T15",
+    "kategori": "pengecualian",
+    "aturan_terkait": ["r23", "r25", "r32"],
+    "fakta": [
+      ["tono", "rdf_type", "player"],
+      ["tono", "money", "0"],
+      ["tono", "holds_ticket", "tiket_t15"],
+      ["kuning_t15", "rdf_type", "racing_camel"],
+      ["kuning_t15", "leg_rank", "4"],
+      ["tiket_t15", "rdf_type", "betting_ticket"],
+      ["tiket_t15", "for_camel", "kuning_t15"]
+    ],
+    "kueri": {"individu": "tono", "kelas": "broke_player"},
+    "harapan": true
+  },
+  {
+    "id": "T16",
+    "kategori": "individu_baru",
+    "aturan_terkait": ["r31"],
+    "fakta": [
+      ["pemain_baru_t16", "rdf_type", "player"],
+      ["pemain_baru_t16", "money", "25"],
+      ["lawan_baru_t16", "rdf_type", "player"],
+      ["lawan_baru_t16", "money", "20"]
+    ],
+    "kueri": {"individu": "pemain_baru_t16", "kelas": "game_winner"},
+    "harapan": true
+  },
+  {
+    "id": "T17",
+    "kategori": "individu_baru",
+    "aturan_terkait": ["r5", "r7"],
+    "fakta": [
+      ["petak_baru_t17", "rdf_type", "space"],
+      ["unta_baru_t17", "rdf_type", "racing_camel"],
+      ["unta_baru_t17", "landed_on", "petak_baru_t17"],
+      ["unta_lama_t17", "rdf_type", "racing_camel"],
+      ["unta_lama_t17", "racing_on", "petak_baru_t17"]
+    ],
+    "kueri": {"individu": "unta_baru_t17", "kelas": "stacked_on_top"},
+    "harapan": true
+  },
+  {
+    "id": "T18",
+    "kategori": "individu_baru",
+    "aturan_terkait": ["r20", "r35"],
+    "fakta": [
+      ["pemain_baru_t18", "rdf_type", "player"],
+      ["pemain_baru_t18", "placed_card", "kartu_baru_t18"],
+      ["kartu_baru_t18", "rdf_type", "finish_card"],
+      ["kartu_baru_t18", "placed_on", "slot_baru_t18"],
+      ["kartu_baru_t18", "placed_in_leg", "leg_lalu_t18"],
+      ["slot_baru_t18", "rdf_type", "overall_loser_space"],
+      ["leg_lalu_t18", "rdf_type", "leg"]
+    ],
+    "kueri": {"individu": "pemain_baru_t18", "kelas": "can_place_finish_card"},
+    "harapan": true
+  },
+  {
+    "id": "T19",
+    "kategori": "info_tak_lengkap",
+    "aturan_terkait": ["r4", "r18"],
+    "fakta": [
+      ["s1_t19", "rdf_type", "space"],
+      ["s1_t19", "next_space", "s2_t19"],
+      ["s2_t19", "rdf_type", "space"],
+      ["s2_t19", "next_space", "s3_t19"],
+      ["s3_t19", "rdf_type", "space"],
+      ["kuning_t19", "rdf_type", "racing_camel"],
+      ["kuning_t19", "has_color", "kuning"],
+      ["kuning_t19", "racing_on", "s1_t19"],
+      ["tile_t19", "rdf_type", "tile_booing"],
+      ["s3_t19", "has_tile", "tile_t19"],
+      ["die_t19", "rdf_type", "racing_die"],
+      ["die_t19", "for_color", "kuning"]
+    ],
+    "kueri": {"individu": "kuning_t19", "kelas": "booing_pushed_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r18"]
+  },
+  {
+    "id": "T20",
+    "kategori": "info_tak_lengkap",
+    "aturan_terkait": ["r4", "r6"],
+    "fakta": [
+      ["s1_t20", "rdf_type", "space"],
+      ["s1_t20", "next_space", "s2_t20"],
+      ["s2_t20", "rdf_type", "space"],
+      ["kuning_t20", "rdf_type", "racing_camel"],
+      ["kuning_t20", "racing_on", "s1_t20"],
+      ["die_t20", "rdf_type", "racing_die"],
+      ["die_t20", "for_color", "kuning"],
+      ["die_t20", "die_value", "1"]
+    ],
+    "kueri": {"individu": "kuning_t20", "kelas": "moving_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r6"]
+  },
+  {
+    "id": "T21",
+    "kategori": "info_tak_lengkap",
+    "aturan_terkait": ["r12"],
+    "fakta": [
+      ["biru_t21", "rdf_type", "racing_camel"],
+      ["merah_t21", "rdf_type", "racing_camel"]
+    ],
+    "kueri": {"individu": "biru_t21", "kelas": "overall_winner_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T22",
+    "kategori": "rantai",
+    "aturan_terkait": ["r5", "r6"],
+    "fakta": [
+      ["putih_t22", "rdf_type", "crazy_camel"],
+      ["merah_t22", "rdf_type", "racing_camel"],
+      ["merah_t22", "directly_on", "putih_t22"],
+      ["kuning_t22", "rdf_type", "racing_camel"],
+      ["kuning_t22", "racing_directly_on", "merah_t22"],
+      ["ungu_t22", "rdf_type", "racing_camel"],
+      ["ungu_t22", "racing_directly_on", "kuning_t22"]
+    ],
+    "kueri": {"individu": "ungu_t22", "kelas": "carried_racing_camel"},
+    "harapan": true
+  },
+  {
+    "id": "T23",
+    "kategori": "rantai",
+    "aturan_terkait": ["r4", "r18"],
+    "fakta": [
+      ["s1_t23", "rdf_type", "space"],
+      ["s1_t23", "next_space", "s2_t23"],
+      ["s2_t23", "rdf_type", "space"],
+      ["s2_t23", "next_space", "s3_t23"],
+      ["s3_t23", "rdf_type", "space"],
+      ["s3_t23", "next_space", "s4_t23"],
+      ["s4_t23", "rdf_type", "space"],
+      ["kuning_t23", "rdf_type", "racing_camel"],
+      ["kuning_t23", "has_color", "kuning"],
+      ["kuning_t23", "racing_on", "s1_t23"],
+      ["biru_t23", "rdf_type", "racing_camel"],
+      ["biru_t23", "racing_on", "s3_t23"],
+      ["tile_t23", "rdf_type", "tile_booing"],
+      ["s4_t23", "has_tile", "tile_t23"],
+      ["die_t23", "rdf_type", "racing_die"],
+      ["die_t23", "for_color", "kuning"],
+      ["die_t23", "die_value", "3"]
+    ],
+    "kueri": {"individu": "kuning_t23", "kelas": "stacked_below"},
+    "harapan": true
+  },
+  {
+    "id": "T24",
+    "kategori": "rantai",
+    "aturan_terkait": ["r4", "r5", "r17"],
+    "fakta": [
+      ["s1_t24", "rdf_type", "space"],
+      ["s1_t24", "next_space", "s2_t24"],
+      ["s2_t24", "rdf_type", "space"],
+      ["s2_t24", "next_space", "s3_t24"],
+      ["s3_t24", "rdf_type", "space"],
+      ["biru_t24", "rdf_type", "racing_camel"],
+      ["biru_t24", "racing_on", "s1_t24"],
+      ["kuning_t24", "rdf_type", "racing_camel"],
+      ["kuning_t24", "has_color", "kuning"],
+      ["kuning_t24", "racing_directly_on", "biru_t24"],
+      ["hijau_t24", "rdf_type", "racing_camel"],
+      ["hijau_t24", "racing_on", "s3_t24"],
+      ["tile_t24", "rdf_type", "tile_cheering"],
+      ["s2_t24", "has_tile", "tile_t24"],
+      ["die_t24", "rdf_type", "racing_die"],
+      ["die_t24", "for_color", "kuning"],
+      ["die_t24", "die_value", "1"]
+    ],
+    "kueri": {"individu": "kuning_t24", "kelas": "stacked_on_top"},
+    "harapan": true
+  },
+  {
+    "id": "T25",
+    "kategori": "rantai",
+    "aturan_terkait": ["r12"],
+    "fakta": [
+      ["s1_t25", "rdf_type", "space"],
+      ["s1_t25", "next_space", "s2_t25"],
+      ["s2_t25", "rdf_type", "space"],
+      ["s2_t25", "next_space", "s3_t25"],
+      ["s3_t25", "rdf_type", "space"],
+      ["s3_t25", "next_space", "s4_t25"],
+      ["s4_t25", "rdf_type", "space"],
+      ["biru_t25", "rdf_type", "racing_camel"],
+      ["biru_t25", "racing_on", "s1_t25"],
+      ["merah_t25", "rdf_type", "racing_camel"],
+      ["merah_t25", "racing_on", "s2_t25"],
+      ["hijau_t25", "rdf_type", "racing_camel"],
+      ["hijau_t25", "racing_on", "s3_t25"],
+      ["ungu_t25", "rdf_type", "racing_camel"],
+      ["ungu_t25", "racing_on", "s4_t25"]
+    ],
+    "kueri": {"individu": "merah_t25", "kelas": "overall_winner_camel"},
+    "harapan": false,
+    "why_not_wajib_menyebut": ["r12"]
+  },
+  {
+    "id": "T26",
+    "kategori": "rantai",
+    "aturan_terkait": ["r15", "r28", "r30"],
+    "fakta": [
+      ["hitam_t26", "rdf_type", "crazy_camel"],
+      ["hitam_t26", "has_crossed_finish", "true"],
+      ["hijau_t26", "rdf_type", "racing_camel"],
+      ["hijau_t26", "directly_on", "hitam_t26"],
+      ["game_t26", "rdf_type", "game"],
+      ["slot_t26", "rdf_type", "overall_loser_space"],
+      ["kartu_t26", "rdf_type", "finish_card"],
+      ["kartu_t26", "placed_on", "slot_t26"],
+      ["kartu_t26", "guesses", "hijau_t26"],
+      ["kartu_t26", "placement_order", "1"]
+    ],
+    "kueri": {"individu": "kartu_t26", "kelas": "payout_8_card"},
+    "harapan": true
+  }
+]
