@@ -141,4 +141,4 @@ Isi bagian ini setelah melakukan clone.
 | Anggota | Aliya Husna Fayyaza (13523062)<br>Muhamad Nazih Najmudin (13523144)<br>Lukas Raja Agripa (13523158) |
 | Model Qwen | `qwen3:4b-instruct-2507-q4_K_M` (Qwen3 4B Instruct 2507, kuantisasi Q4_K_M) melalui Ollama, temperature 0. Varian instruct dipakai karena `qwen3:4b` versi saat ini tetap menghasilkan proses berpikir meskipun mode thinking dimatikan |
 | Model embedding | `nomic-embed-text` melalui Ollama |
-| Tautan video | |
+| Tautan video | https://drive.google.com/file/d/1JDha4Vh2ZYxW4mx-mbJrXfhBCUqP0gaB/view?usp=sharing |
