@@ -19,6 +19,7 @@ SISTEM_HAKIM_PROLOG = """Kamu adalah pemeriksa konsistensi logika neuro-simbolik
 Bandingkan JAWABAN RAG dengan hasil kebenaran simbolik PROLOG M1.
 Jika JAWABAN RAG menyatakan fakta atau kesimpulan yang bertentangan dengan hasil PROLOG, isi "bertentangan" dengan true.
 Jika JAWABAN RAG sejalan dan tidak menyangkal hasil PROLOG, isi "bertentangan" dengan false.
+Nilai hitungan sementara pada langkah penalaran (sebelum aturan batas bawah diterapkan) tidak dianggap bertentangan jika kesimpulan akhirnya sesuai.
 
 Keluarkan HANYA satu objek JSON dengan format berikut:
 {
