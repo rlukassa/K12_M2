@@ -68,7 +68,7 @@ src/
   ask.py               antarmuka command line
   evaluasi.py          menjalankan seluruh pertanyaan evaluasi
 data/
-  sumber/              dokumen sumber dari Milestone 1 (lihat data/sumber/README.md)
+  sumber/              dokumen sumber dari Milestone 1
   chunks.jsonl         dihasilkan oleh src/korpus.py
 eval/
   pertanyaan.json      pertanyaan evaluasi
@@ -77,8 +77,7 @@ doc/                   laporan
 contoh/                contoh format chunks.jsonl
 ```
 
-Asal korpus dan penyimpangan terhadap dokumen sumber Milestone 1 dijelaskan
-di `data/sumber/README.md`. Laporan M1 asli ada di `doc/m1/`.
+Laporan M1 asli ada di `doc/m1/`.
 
 ## Yang perlu diimplementasikan
 
