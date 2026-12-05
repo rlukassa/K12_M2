@@ -113,6 +113,19 @@ python src/antarmuka.py
 
 Buka `http://localhost:8000` di browser. Halaman ini memakai sistem RAG yang sama dengan `ask.py` dan menampilkan jawaban, langkah penalaran, serta sumber. Klik sumber untuk membuka isi chunk. Gunakan `--port` untuk mengganti port, misalnya `python src/antarmuka.py --port 8080`. Tekan Ctrl+C untuk menghentikan server.
 
+### Neurosimbolik (bonus) 
+Jadi memang model Qwen ini pada sistem RAG pintar baca teks bahasa alami, tapi sering nge-flop saat menerapka aturan logika / pengecualian, bahkan saat menjawab akan menggunakan nada yang meyakinkan. Maka dari itu, setelah RAG menjawab, jawabannya tidak langsung percaya, melainkan diperiksa ulang pakai Prolog M1. 
+
+```bash
+python eval/verifikasi_neurosimbolik.py --tanpa-llm-hakim ## cepat tanpa llm hakim
+python eval/verifikasi_neurosimbolik.py ## llm hakim
+
+# uji pertanyaan cli based
+python src/verifikasi_prolog.py "Unta kuning yang sendirian di petak 4 bergerak dengan racing die bernilai 2 dan mendarat di petak 6 yang berisi spectator tile sisi booing milik Gina. Petak 5 berisi unta biru. Apa yang terjadi?"
+```
+
+Catatan: itu untuk pertanyaan Q1, anda bisa mengganti pertanyaan di command dengan yang tersedia.
+
 ## Pengumpulan
 
 Setelah seluruh komponen selesai, buat final release dengan tag versi final sebelum batas waktu pengumpulan.
